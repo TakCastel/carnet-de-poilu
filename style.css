@@ -45,8 +45,9 @@ h1 span{display:block}
 .note a{color:inherit}
 
 /* Règle : la même frise, debout, pour naviguer */
-.regle{position:fixed;left:0;top:0;bottom:0;width:72px;z-index:3;background:var(--papier);visibility:hidden}
-.regle.on{visibility:visible}
+.regle{position:fixed;left:0;top:0;bottom:0;width:72px;z-index:3;background:var(--papier);visibility:hidden;transform:translateX(-100%);transition:transform .45s cubic-bezier(.4,0,.2,1),visibility 0s .45s}
+.regle.on{visibility:visible;transform:none;transition-delay:0s}
+@media(prefers-reduced-motion:reduce){.regle{transition:none}}
 .regle canvas{width:100%;height:100%;display:block;cursor:pointer;touch-action:none}
 .regle output{position:absolute;left:76px;background:var(--encre);color:#fff;font:400 22px/1 var(--gothique);padding:7px 10px 6px;white-space:nowrap;transform:translateY(-50%);pointer-events:none}
 .regle output:empty{display:none}
@@ -144,6 +145,7 @@ figcaption{font-style:italic;font-size:18px}
   :root{--c:28px;--regle:20px}
   body{font-size:19px}
   .regle{right:0;bottom:auto;width:auto;height:44px;border-bottom:1px solid var(--encre)}
+  .regle:not(.on){transform:translateY(-100%)}
   .regle output{top:50px;left:0;transform:translateX(-50%)}
   .mois{display:block;padding:0 20px}
   .mois>h2{top:44px;z-index:2;padding:8px 20px 4px;margin:0 -20px;background:var(--papier);font-size:44px;line-height:44px}

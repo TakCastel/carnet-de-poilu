@@ -53,7 +53,7 @@
   "jouer": "Rejouer",
   "arreter": "Arrêter",
   "environ": "Environ {} km",
-  "suite": "Continuer",
+  "suite": "Lecture",
   "viser": "Choisir un jour sur la frise"
  },
  "en": {
@@ -115,7 +115,7 @@
   "jouer": "Replay",
   "arreter": "Stop",
   "environ": "About {} km",
-  "suite": "Continue",
+  "suite": "Play",
   "viser": "Choose a day on the timeline"
  },
  "de": {
@@ -177,7 +177,7 @@
   "jouer": "Abspielen",
   "arreter": "Anhalten",
   "environ": "Rund {} km",
-  "suite": "Weiter",
+  "suite": "Abspielen",
   "viser": "Einen Tag auf der Zeitleiste wählen"
  },
  "it": {
@@ -239,7 +239,7 @@
   "jouer": "Rivedi",
   "arreter": "Ferma",
   "environ": "Circa {} km",
-  "suite": "Continua",
+  "suite": "Riproduci",
   "viser": "Scegli un giorno sulla linea del tempo"
  },
  "es": {
@@ -301,7 +301,7 @@
   "jouer": "Reproducir",
   "arreter": "Parar",
   "environ": "Unos {} km",
-  "suite": "Continuar",
+  "suite": "Reproducir",
   "viser": "Elegir un día en la línea del tiempo"
  }
 }

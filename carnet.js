@@ -30,7 +30,7 @@ document.querySelectorAll('.an').forEach(an=>{
 montrer(Math.round((Date.UTC(1914,8,8)-DEB)/J));
 
 /* Règle */
-const haut=document.querySelector('.haut'),regle=document.querySelector('.regle'),cv=regle.querySelector('canvas'),out=regle.querySelector('output'),cx=cv.getContext('2d');
+const haut=document.querySelector('.haut'),regle=document.querySelector('.regle'),parcours=document.querySelector('.parcours'),cv=regle.querySelector('canvas'),out=regle.querySelector('output'),cx=cv.getContext('2d');
 const large=matchMedia('(min-width:901px)');
 /* Ligne de lecture : juste sous la date affichée en haut de l'écran */
 const LIGNE=()=>large.matches?90:140;
@@ -44,7 +44,8 @@ function dessiner(){
   cx.fillStyle='#d8232a';v?cx.fillRect(0,ici*pas-1,w,3):cx.fillRect(ici*pas-1,0,3,h);
 }
 function suivre(){
-  regle.classList.toggle('on',scrollY>innerHeight*.6);
+  /* La frise s'efface devant la grande carte, qui a la sienne */
+  regle.classList.toggle('on',scrollY>innerHeight*.6&&parcours.getBoundingClientRect().top>innerHeight*.5);
   haut.classList.toggle('on',scrollY>innerHeight*.6);
   const y=scrollY+LIGNE();let a=0,b=rep.length-1;
   while(a<b){const m=(a+b+1)>>1;rep[m][0]<=y?a=m:b=m-1}
