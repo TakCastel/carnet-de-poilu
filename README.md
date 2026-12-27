@@ -13,4 +13,4 @@ En ligne : https://takcastel.github.io/carnet-de-poilu/
 Polices : League Gothic et Old Standard TT (licence SIL OFL).
 
 Carte : `source/trajets.txt` (étapes par jour) et `source/lieux.json` (coordonnées), puis `python3 outils/carte.py` et `python3 outils/construire.py`.
-Fond de carte : Natural Earth (domaine public) ; communes : IGN / Insee via france-geojson (Licence Ouverte).
+Fond de carte : Natural Earth (domaine public) ; communes : IGN / Insee via france-geojson (Licence Ouverte). Trajets : voies ferrées Natural Earth, petites routes © les contributeurs OpenStreetMap (ODbL), calculées avec routing.openstreetmap.de. Tracés dans `source/voies.json`.

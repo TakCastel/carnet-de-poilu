@@ -85,10 +85,12 @@ document.getElementById('carnet').addEventListener('click',ev=>{
 /* Retour en haut : la page est trop longue pour un défilement animé */
 haut.addEventListener('click',()=>{history.replaceState(null,'',location.pathname);viser(null);scrollTo(0,0);document.querySelector('.lire').focus({preventScroll:true})});
 
-/* La carte n'est chargée que s'il y a la place de l'afficher */
+/* La carte se charge sur grand écran, ou quand on approche de la grande carte de fin */
 const lecture=()=>{const y=scrollY+LIGNE();let a=0,b=rep.length-1;while(a<b){const m=(a+b+1)>>1;rep[m][0]<=y?a=m:b=m-1}
   const h=rep[a],s=rep[a+1];return h?{jour:h[1],part:Math.max(0,s?(y-h[0])/(s[0]-h[0]):1)}:{jour:0,part:0}};
 const placeCarte=matchMedia('(min-width:1180px)');
-const charger=()=>{if(!placeCarte.matches)return;placeCarte.removeEventListener('change',charger);
+let chargee=false;
+const charger=force=>{if(chargee||(force!==true&&!placeCarte.matches))return;chargee=true;
   document.body.append(Object.assign(document.createElement('script'),{src:document.querySelector('.carte').dataset.js}))};
 placeCarte.addEventListener('change',charger);charger();
+new IntersectionObserver((v,o)=>{if(v[0].isIntersecting){o.disconnect();charger(true)}},{rootMargin:'1500px'}).observe(document.querySelector('.parcours'));

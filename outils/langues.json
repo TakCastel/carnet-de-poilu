@@ -48,7 +48,12 @@
   "copie": "Lien copié",
   "haut": "Retour en haut",
   "carte": "Carte de ses déplacements",
-  "credit": "Fond : Natural Earth, IGN"
+  "credit": "Fond : Natural Earth, IGN. Routes : © OpenStreetMap",
+  "parcours": "Tout son parcours",
+  "parcours2": "De la mobilisation au retour chez lui, étape par étape. En bleu, ses permissions.",
+  "jouer": "Rejouer",
+  "arreter": "Arrêter",
+  "environ": "Environ {} km"
  },
  "en": {
   "nom": "English",
@@ -104,7 +109,12 @@
   "copie": "Link copied",
   "haut": "Back to top",
   "carte": "Map of his movements",
-  "credit": "Base map: Natural Earth, IGN"
+  "credit": "Base map: Natural Earth, IGN. Roads: © OpenStreetMap",
+  "parcours": "His whole journey",
+  "parcours2": "From mobilisation to his return home, stop by stop. In blue, his leave.",
+  "jouer": "Replay",
+  "arreter": "Stop",
+  "environ": "About {} km"
  },
  "de": {
   "nom": "Deutsch",
@@ -160,7 +170,12 @@
   "copie": "Link kopiert",
   "haut": "Nach oben",
   "carte": "Karte seiner Wege",
-  "credit": "Karte: Natural Earth, IGN"
+  "credit": "Karte: Natural Earth, IGN. Straßen: © OpenStreetMap",
+  "parcours": "Sein ganzer Weg",
+  "parcours2": "Von der Mobilmachung bis zur Heimkehr, Station für Station. Blau: sein Urlaub.",
+  "jouer": "Abspielen",
+  "arreter": "Anhalten",
+  "environ": "Rund {} km"
  },
  "it": {
   "nom": "Italiano",
@@ -216,7 +231,12 @@
   "copie": "Link copiato",
   "haut": "Torna su",
   "carte": "Mappa dei suoi spostamenti",
-  "credit": "Sfondo: Natural Earth, IGN"
+  "credit": "Sfondo: Natural Earth, IGN. Strade: © OpenStreetMap",
+  "parcours": "Tutto il suo percorso",
+  "parcours2": "Dalla mobilitazione al ritorno a casa, tappa per tappa. In blu, le sue licenze.",
+  "jouer": "Rivedi",
+  "arreter": "Ferma",
+  "environ": "Circa {} km"
  },
  "es": {
   "nom": "Español",
@@ -272,6 +292,11 @@
   "copie": "Enlace copiado",
   "haut": "Volver arriba",
   "carte": "Mapa de sus desplazamientos",
-  "credit": "Fondo: Natural Earth, IGN"
+  "credit": "Fondo: Natural Earth, IGN. Carreteras: © OpenStreetMap",
+  "parcours": "Todo su recorrido",
+  "parcours2": "De la movilización a la vuelta a casa, etapa por etapa. En azul, sus permisos.",
+  "jouer": "Reproducir",
+  "arreter": "Parar",
+  "environ": "Unos {} km"
  }
 }

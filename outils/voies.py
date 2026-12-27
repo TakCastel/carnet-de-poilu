@@ -1,5 +1,6 @@
 """Itinéraires le long des voies ferrées et routes, pour les étapes de plus de 12 km. À lancer depuis la racine du dépôt, avec
-ne/geojson/ne_10m_railroads.geojson et ne_10m_roads.geojson (github.com/nvkelso/natural-earth-vector)."""
+ne/geojson/ne_10m_railroads.geojson et ne_10m_roads.geojson (github.com/nvkelso/natural-earth-vector). Attention : écrase source/voies.json, où les trajets courts viennent
+ensuite de routing.openstreetmap.de (profil à pied). Coordonnées en dix-millièmes de degré."""
 import json,math,heapq,collections
 L=json.load(open('source/lieux.json'))
 B=(-3.2,42.9,12.6,51.3)
@@ -66,7 +67,7 @@ for l in open('source/trajets.txt'):
             k,inv=pr+'>'+p,p+'>'+pr
             if k not in R and inv not in R:
                 r=route(L[pr],L[p])
-                if r: R[k]=[round(v*1000) for q in simp(r,.003) for v in q];ok+=1
+                if r: R[k]=[round(v*10000) for q in simp(r,.003) for v in q];ok+=1
                 else: ko+=1;print('droit :',k,round(km(L[pr],L[p])),'km')
         pr=p
 json.dump(R,open('source/voies.json','w'),ensure_ascii=False,separators=(',',':'))
