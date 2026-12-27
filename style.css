@@ -163,8 +163,10 @@ figcaption{font-style:italic;font-size:18px}
   .grande{margin-inline:-20px}
   .grande canvas{height:58vh}
   .grande .viseur{height:104px}
-  .barre{padding-right:88px}
-  .barre button{min-width:0;padding-inline:16px}
+  .barre{align-items:flex-start;gap:16px;height:112px;padding-right:80px}
+  .barre button{width:116px;height:54px;min-width:0;padding-inline:0}
+  .barre p{min-width:0}
+  .barre strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:6px;margin-bottom:-6px}
   .titre{line-height:1}
   .pied{grid-template-columns:1fr;gap:16px}
   .lu{min-height:72px}
