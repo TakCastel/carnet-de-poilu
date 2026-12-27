@@ -6,6 +6,8 @@ En ligne : https://takcastel.github.io/carnet-de-poilu/
 
 - `source/carnet.txt` : la transcription, à corriger ici.
 - `python3 outils/construire.py` : reconstruit `index.html` (Python seul, rien à installer).
+- `traductions/*.tsv` : une ligne par passage, même numéro dans chaque langue. `fr.tsv` sert de clé : si le français change, y reporter la correction.
+- `outils/langues.json` : textes de l’interface. `python3 outils/partage.py` : images de partage.
 - `outils/gabarit.html`, `style.css`, `carnet.js` : la mise en page.
 
 Polices : League Gothic et Old Standard TT (licence SIL OFL).

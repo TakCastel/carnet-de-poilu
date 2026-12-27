@@ -54,7 +54,8 @@ h1 span{display:block}
 select{font:18px var(--romain)}
 
 /* Le carnet, sur ses petits carreaux */
-main{background:linear-gradient(var(--carreau) 1px,transparent 1px) 0 0/100% var(--c),linear-gradient(90deg,var(--carreau) 1px,transparent 1px) 0 0/var(--c) 100%,var(--papier);border-top:1px solid var(--encre)}
+#carnet{scroll-margin-top:calc(var(--c)*-2)}
+main{background:linear-gradient(var(--carreau) 1px,transparent 1px) 0 0/var(--c) var(--c),linear-gradient(90deg,var(--carreau) 1px,transparent 1px) 0 0/var(--c) var(--c),var(--papier);border-top:1px solid var(--encre)}
 .mois{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);padding:0 var(--c) 0 var(--regle)}
 .mois>h2{position:sticky;top:0;align-self:start;margin:0;padding:calc(var(--c)*2) 0 calc(var(--c)*2);font:400 84px/calc(var(--c)*2.5) var(--gothique)}
 .mois>h2 small{display:block;font-size:42px;line-height:var(--c);margin-top:12px}
@@ -109,6 +110,7 @@ figcaption{font-style:italic;font-size:18px}
   .mois>h2 small{display:inline;font-size:26px;margin:0}
   .perm>h2{background:var(--bleu)}
   html{scroll-padding-top:116px}
+  #carnet{scroll-margin-top:-73px}
   .jours{padding-top:var(--c)}
   article{display:block}
   .souvenir,.histo,figure,.lettre{margin-left:0}

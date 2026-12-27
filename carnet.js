@@ -1,6 +1,7 @@
 const J=864e5,DEB=Date.UTC(1914,6,31),V=NAV.split(',').map(s=>[parseInt(s),s.endsWith('p')]);
+const LG=document.documentElement.lang;
 const iso=i=>new Date(DEB+i*J).toISOString().slice(0,10);
-const dire=i=>new Date(DEB+i*J).toLocaleDateString('fr-FR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(/ 1 /,' 1er ');
+const dire=i=>new Date(DEB+i*J).toLocaleDateString(LG==='en'?'en-GB':LG,{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(/ 1 /,LG==='fr'?' 1er ':' 1 ');
 const el=i=>document.getElementById('j'+iso(i));
 const cible=i=>{for(let k=i;k>=0;k--){const e=el(k);if(e)return e}};
 const aller=i=>{const e=cible(i);if(e)e.scrollIntoView({block:'start'})};
@@ -9,7 +10,7 @@ const aller=i=>{const e=cible(i);if(e)e.scrollIntoView({block:'start'})};
 const lu=document.querySelector('.lu');
 function montrer(i){
   const e=el(i),t=e&&e.matches('article,.adieu')?[...e.querySelectorAll('p')].map(p=>p.textContent).join(' ').slice(0,260):'';
-  lu.replaceChildren(Object.assign(document.createElement('strong'),{textContent:dire(i)}),V[i][0]?t:'Rien.');
+  lu.replaceChildren(Object.assign(document.createElement('strong'),{textContent:dire(i)}),V[i][0]?t:RIEN);
 }
 document.querySelectorAll('.an').forEach(an=>{
   const svg=an.querySelector('svg'),y=+an.dataset.an,ns='http://www.w3.org/2000/svg';
@@ -57,3 +58,10 @@ let f;addEventListener('scroll',()=>{cancelAnimationFrame(f);f=requestAnimationF
 const tout=()=>{reperes();dessiner();suivre()};
 addEventListener('resize',tout);addEventListener('load',tout);document.fonts.ready.then(tout);
 new ResizeObserver(reperes).observe(document.querySelector('main'));
+
+/* Changer de langue garde le jour déjà ouvert dans l'adresse */
+document.querySelectorAll('.langues a').forEach(a=>a.addEventListener('click',()=>{if(location.hash)a.hash=location.hash}));
+
+/* « Lire le carnet » descend jusqu'au papier */
+document.querySelector('.lire').addEventListener('click',ev=>{ev.preventDefault();
+  document.getElementById('carnet').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});

@@ -1,41 +1,55 @@
 <!doctype html>
-<html lang="fr">
+<html lang="{{LANG}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Alcide Déglisière, carnet de poilu (1914-1919)</title>
-<meta name="description" content="Le carnet de guerre d’Alcide Déglisière, jour par jour, du 31 juillet 1914 au 2 février 1919. Texte intégral.">
+<title>{{TITRE_PAGE}}</title>
+<meta name="description" content="{{DESC}}">
 <meta name="theme-color" content="#eef1f2">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="book">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Alcide Déglisière, carnet de poilu">
-<meta property="og:description" content="Sa guerre jour par jour, du 31 juillet 1914 au 2 février 1919.">
-<meta property="og:url" content="https://takcastel.github.io/carnet-de-poilu/">
-<meta property="og:image" content="https://takcastel.github.io/carnet-de-poilu/img/partage.png">
+<meta property="og:site_name" content="Alcide Déglisière, 1914-1919">
+<meta property="og:locale" content="{{LOCALE}}">
+{{OG_LANGUES}}
+<meta property="og:title" content="{{TITRE_PAGE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="https://takcastel.github.io/carnet-de-poilu/img/partage-{{LANG}}.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ALT_OG}}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/league-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<meta name="twitter:title" content="{{TITRE_PAGE}}">
+<meta name="twitter:description" content="{{DESC}}">
+<meta name="twitter:image" content="https://takcastel.github.io/carnet-de-poilu/img/partage-{{LANG}}.jpg">
+<script type="application/ld+json">{{JSONLD}}</script>
+<link rel="icon" href="{{B}}img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="{{B}}fonts/league-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="{{URL}}">
+{{HREFLANG}}
+<link rel="stylesheet" href="{{B}}style.css">
 </head>
 <body>
-<a class="saut" href="#carnet">Aller au texte</a>
+<a class="saut" href="#carnet">{{SAUT}}</a>
 <header class="une">
-  <h1><span>Alcide Déglisière</span> <span>commence son carnet de poilu</span></h1>
+  <nav class="langues" aria-label="{{LANGUES_LABEL}}">{{CHOIX}}</nav>
+  <h1><span>Alcide Déglisière</span> <span>{{H1B}}</span></h1>
   <div class="frise">
 {{FRISE}}
   </div>
   <div class="pied">
-    <p class="legende">Un trait par jour, haut comme ce qu’il a écrit. En noir, à l’armée. <b>En bleu, les permissions.</b> En blanc, rien.</p>
+    <p class="legende">{{LEGENDE}}</p>
     <p class="lu" aria-live="off"></p>
-    <a class="lire" href="#carnet">Lire le carnet</a>
+    <a class="lire" href="#carnet">{{LIRE}}</a>
   </div>
 </header>
-<nav class="regle" aria-label="Se déplacer dans le carnet"><canvas></canvas><output></output>
-  <label>Aller à <select></select></label></nav>
+<nav class="regle" aria-label="{{NAV_LABEL}}"><canvas></canvas><output></output>
+  <label>{{ALLER}} <select></select></label></nav>
 <main id="carnet">
 {{CORPS}}
-</main>
-<script>const NAV="{{NAV}}"</script>
-<script src="carnet.js"></script>
+{{NOTE}}</main>
+<script>const RIEN="{{RIEN}}",NAV="{{NAV}}"</script>
+<script src="{{B}}carnet.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 """Construit index.html à partir de source/carnet.txt. Usage : python3 outils/construire.py"""
-import re, html, datetime as D
+import re, html, json, datetime as D
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 L = [''] + (R/'source/carnet.txt').read_text('utf8').split('\n')   # L[n] = ligne n
@@ -127,53 +127,91 @@ def frise():
         out.append(f'<div class="an" data-an="{y}"><span>{y}</span><svg viewBox="0 0 1464 100" preserveAspectRatio="none" aria-hidden="true"><path d="{k}"/><path class="p" d="{b}"/></svg></div>')
     return '\n'.join(out)
 
-fr = lambda d: f'{W[d.weekday()]} {"1er" if d.day==1 else d.day} {MO[d.month-1]} {d.year}'
-corps, seg = [], None
-def ouvrir(d):
-    global seg
-    cle = (d.year,d.month,perm(d))
-    if cle==seg: return
-    if seg: corps.append('</div></section>')
-    prem = not seg or seg[:2]!=cle[:2]
-    tag = f'<h2 id="m{d.year}-{d.month:02d}">' if prem else '<h2 class="suite">'
-    corps.append(f'<section class="mois{" perm" if cle[2] else ""}">{tag}{MO[d.month-1]} <small>{d.year}</small></h2><div class="jours">')
-    seg = cle
-def para(ps): return ''.join(f'<p>{p}</p>' for p in ps)
-def vides(a,b):
-    """jours sans texte, de a à b exclus"""
-    while a<b:
-        if a not in couverts:
-            ouvrir(a); corps.append(f'<i class="vide" id="j{a}">{a.day}</i>')
-        a += J
-prev = A-J; vus = set(); fini = False
-for no,b in enumerate(blocs):
-    if b['k']=='jour':
-        d = b['d']
-        if d and d>prev: vides(prev+J,d)
-        if d: ouvrir(d); prev = max(prev,d)
-        ident = f' id="j{d}"' if d and d not in vus else ''
-        if d: vus.add(d)
-        lab = f'<h3><time datetime="{d}"><span>{W[d.weekday()]}</span> {'1er' if d.day==1 else d.day}</time></h3>' if d else ''
-        corps.append(f'<article{ident}>{lab}<div>{para(b["p"])}</div></article>')
-        if d==D.date(1915,8,28): corps.append('<figure><img src="img/carnet-aout-1915.jpg" width="1000" height="1542" loading="lazy" alt="Page manuscrite du carnet, à petits carreaux, écrite à l’encre du 24 au 28 août 1915."><figcaption>La page du carnet, du 24 au 28 août 1915.</figcaption></figure>')
-    elif b['k']=='titre':
-        d = next((x['d'] for x in blocs[no+1:] if x['k']=='jour' and x['d']),None)
-        if d and d>prev: vides(prev+J,d); ouvrir(d); prev = d-J
-        corps.append(f'<h3 class="titre">{b["t"]}'+(f'<small>{b["s"]}</small>' if b['s'] else '')+'</h3>')
-    elif b['k']=='sous': corps.append(f'<p class="sous">{b["t"]}</p>')
-    elif b['k']=='souvenir': corps.append(f'<aside class="souvenir">{para(b["p"])}</aside>')
-    elif b['k']=='histo': corps.append(f'<aside class="histo">{para(b["p"])}</aside>')
-    elif b['k']=='lettre':
-        if b['i']==0:
-            vides(prev+J,D.date(1916,12,11)); prev = D.date(1916,12,11); couverts.add(prev); vol[prev]=640
-            corps.append('</div></section><section class="adieu" id="j1916-12-11"><div>'+para(b['p'])+'</div></section>'); seg = None
-            continue
-        if b['i']>=4 and not fini:
-            fini = True; corps.append('</div></section><section class="fin"><h2>C’est fini&nbsp;!</h2><p>La guerre et le sale métier militaire ne sont plus qu’un mauvais rêve…</p></section><section class="lettres">'); seg = None
-        corps.append('<blockquote class="lettre">'+para(b['p'])+'</blockquote>')
-corps.append('</section>')
+LANGUES = json.loads((R/'outils/langues.json').read_text('utf8'))
 nav = ''.join(f'{min(100,round((max(vol[d],14)/800)**.55*100)) if d in vol else 0}{"p" if perm(d) and d in vol else ""},' for d in (A+J*i for i in range(total)))
-page = (R/'outils/gabarit.html').read_text('utf8')
-for k,v in dict(FRISE=frise(),CORPS='\n'.join(corps),NAV=nav.rstrip(',')).items(): page = page.replace('{{'+k+'}}',v)
-(R/'index.html').write_text(page,'utf8')
-print(total,'jours,',muets,'sans texte ;',len(vus),'jours datés ;',len(page)//1024,'Ko')
+
+def construire(lang):
+    U = LANGUES[lang]; B = '' if lang=='fr' else '../'
+    TR = {}
+    if lang!='fr':
+        table = lambda f: dict(l.split('\t',1) for l in f.read_text('utf8').split('\n') if '\t' in l)
+        src, trad = table(R/'traductions/fr.tsv'), table(R/f'traductions/{lang}.tsv')
+        TR = {fr:trad[k].strip() for k,fr in src.items() if k in trad}
+    manque = []
+    def T(p):
+        if lang=='fr': return p
+        q = html.unescape(p)
+        if q not in TR: manque.append(q); return p
+        return html.escape(TR[q],quote=False)
+    tit = lambda t: U['titres'].get(t,t)
+    jour = lambda n: '1er' if lang=='fr' and n==1 else f'{n}.' if lang=='de' else str(n)
+    corps, seg = [], None
+    def ouvrir(d):
+        nonlocal seg
+        cle = (d.year,d.month,perm(d))
+        if cle==seg: return
+        if seg: corps.append('</div></section>')
+        prem = not seg or seg[:2]!=cle[:2]
+        tag = f'<h2 id="m{d.year}-{d.month:02d}">' if prem else '<h2 class="suite">'
+        corps.append(f'<section class="mois{" perm" if cle[2] else ""}">{tag}{U['mois'][d.month-1]} <small>{d.year}</small></h2><div class="jours">')
+        seg = cle
+    def para(ps): return ''.join(f'<p>{T(p)}</p>' for p in ps)
+    def vides(a,b):
+        """jours sans texte, de a à b exclus"""
+        while a<b:
+            if a not in couverts:
+                ouvrir(a); corps.append(f'<i class="vide" id="j{a}">{a.day}</i>')
+            a += J
+    prev = A-J; vus = set(); fini = False
+    for no,b in enumerate(blocs):
+        if b['k']=='jour':
+            d = b['d']
+            if d and d>prev: vides(prev+J,d)
+            if d: ouvrir(d); prev = max(prev,d)
+            ident = f' id="j{d}"' if d and d not in vus else ''
+            if d: vus.add(d)
+            lab = f'<h3><time datetime="{d}"><span>{U['jours'][d.weekday()]}</span> {jour(d.day)}</time></h3>' if d else ''
+            corps.append(f'<article{ident}>{lab}<div>{para(b["p"])}</div></article>')
+            if d==D.date(1915,8,28): corps.append('<figure><img src="'+B+'img/carnet-aout-1915.jpg" width="1000" height="1542" loading="lazy" alt="'+U["alt"]+'"><figcaption>'+U['legende_photo']+'</figcaption></figure>')
+        elif b['k']=='titre':
+            d = next((x['d'] for x in blocs[no+1:] if x['k']=='jour' and x['d']),None)
+            if d and d>prev: vides(prev+J,d); ouvrir(d); prev = d-J
+            corps.append(f'<h3 class="titre">{tit(b["t"])}'+(f'<small>{tit(b["s"])}</small>' if b['s'] else '')+'</h3>')
+        elif b['k']=='sous': corps.append(f'<p class="sous">{T(b["t"])}</p>')
+        elif b['k']=='souvenir': corps.append(f'<aside class="souvenir">{para(b["p"])}</aside>')
+        elif b['k']=='histo': corps.append(f'<aside class="histo">{para(b["p"])}</aside>')
+        elif b['k']=='lettre':
+            if b['i']==0:
+                vides(prev+J,D.date(1916,12,11)); prev = D.date(1916,12,11); couverts.add(prev); vol[prev]=640
+                corps.append('</div></section><section class="adieu" id="j1916-12-11"><div>'+para(b['p'])+'</div></section>'); seg = None
+                continue
+            if b['i']>=4 and not fini:
+                fini = True; corps.append('</div></section><section class="fin"><h2>'+U['fin']+'</h2><p>'+U['fin2']+'</p></section><section class="lettres">'); seg = None
+            corps.append('<blockquote class="lettre">'+para(b['p'])+'</blockquote>')
+    corps.append('</section>')
+    page = (R/'outils/gabarit.html').read_text('utf8')
+    base = 'https://takcastel.github.io/carnet-de-poilu/'
+    adr = lambda l: base+('' if l=='fr' else l+'/')
+    alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{adr(l)}">\n' for l in LANGUES)+f'<link rel="alternate" hreflang="x-default" href="{base}">'
+    lien = lambda l: './' if l==lang else (B or '')+('' if l=='fr' else l+'/')
+    choix = ''.join(f'<a href="{lien(l)}" lang="{l}" hreflang="{l}"{" aria-current=page" if l==lang else ""}>{LANGUES[l]["nom"]}</a>' for l in LANGUES)
+    val = dict(FRISE=frise(),CORPS='\n'.join(corps),NAV=nav.rstrip(','),B=B,LANG=lang,HREFLANG=alt,CHOIX=choix,URL=adr(lang),NOTE=f'<p class="note">{U["note"]}</p>' if U['note'] else '')
+    val['OG_LANGUES'] = '\n'.join(f'<meta property="og:locale:alternate" content="{LANGUES[l]["locale"]}">' for l in LANGUES if l!=lang)
+    livre = {'@context':'https://schema.org','@type':'Book','name':U['titre_page'],'description':U['desc'],'url':adr(lang),'inLanguage':lang,'isAccessibleForFree':True,
+        'image':f'{base}img/partage-{lang}.jpg','author':{'@type':'Person','name':'Alcide Déglisière'},'temporalCoverage':'1914-07-31/1919-02-02',
+        'about':[{'@type':'Event','name':U['guerre'],'sameAs':'https://www.wikidata.org/wiki/Q361'},{'@type':'Event','name':U['verdun'],'sameAs':'https://www.wikidata.org/wiki/Q132568'}]}
+    if lang=='fr': livre['workTranslation'] = [{'@type':'Book','inLanguage':l,'url':adr(l),'name':LANGUES[l]['titre_page']} for l in LANGUES if l!='fr']
+    else: livre['translationOfWork'] = {'@type':'Book','inLanguage':'fr','url':base,'name':LANGUES['fr']['titre_page']}
+    val['JSONLD'] = json.dumps(livre,ensure_ascii=False)
+    val.update({k.upper():v for k,v in U.items() if isinstance(v,str) and k!='note'})
+    for k,v in val.items(): page = page.replace('{{'+k+'}}',v)
+    assert '{{' not in page, re.findall(r'{{.*?}}',page)[:5]
+    f = R/('' if lang=='fr' else lang)/'index.html'; f.parent.mkdir(exist_ok=True); f.write_text(page,'utf8')
+    print(lang,len(page)//1024,'Ko',f'{len(manque)} segments non traduits' if manque else '')
+
+for l in LANGUES: construire(l)
+base = 'https://takcastel.github.io/carnet-de-poilu/'
+u = lambda l: base+('' if l=='fr' else l+'/')
+liens = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{u(l)}"/>' for l in LANGUES)
+(R/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+''.join(f'<url><loc>{u(l)}</loc>{liens}</url>\n' for l in LANGUES)+'</urlset>\n','utf8')
+print(total,'jours,',muets,'sans texte')
