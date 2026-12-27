@@ -4,7 +4,7 @@ const iso=i=>new Date(DEB+i*J).toISOString().slice(0,10);
 const dire=i=>new Date(DEB+i*J).toLocaleDateString(LG==='en'?'en-GB':LG,{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(/ 1 /,LG==='fr'?' 1er ':' 1 ');
 const el=i=>document.getElementById('j'+iso(i));
 const cible=i=>{for(let k=i;k>=0;k--){const e=el(k);if(e)return e}};
-const aller=i=>{const e=cible(i);if(e)e.scrollIntoView({block:'start'})};
+const aller=(i,adresse=true)=>{const e=cible(i);if(!e)return;e.scrollIntoView({block:'start'});if(adresse)history.replaceState(null,'','#'+e.id)};
 
 /* Couverture : survoler un jour le fait lire, cliquer y mène */
 const lu=document.querySelector('.lu');
@@ -45,11 +45,12 @@ function suivre(){
 }
 const pos=ev=>{const r=cv.getBoundingClientRect(),f=large.matches?(ev.clientY-r.top)/r.height:(ev.clientX-r.left)/r.width;return Math.max(0,Math.min(V.length-1,Math.floor(f*V.length)))};
 let tient=false;
-cv.addEventListener('pointerdown',ev=>{tient=true;cv.setPointerCapture(ev.pointerId);aller(pos(ev))});
+cv.addEventListener('pointerdown',ev=>{tient=true;cv.setPointerCapture(ev.pointerId);aller(pos(ev),false)});
 cv.addEventListener('pointermove',ev=>{const i=pos(ev);out.textContent=dire(i);
   if(large.matches){out.style.left='';out.style.top=Math.max(20,Math.min(innerHeight-20,ev.clientY))+'px'}
   else{out.style.top='';out.style.left=Math.max(90,Math.min(innerWidth-90,ev.clientX))+'px'}
-  if(tient)aller(i)});
+  if(tient)aller(i,false)});
+cv.addEventListener('pointerup',ev=>aller(pos(ev)));
 addEventListener('pointerup',()=>{tient=false;if(!large.matches)out.textContent=''});
 cv.addEventListener('pointerleave',()=>{if(!tient)out.textContent=''});
 const sel=regle.querySelector('select');
@@ -66,3 +67,10 @@ document.querySelectorAll('.langues a').forEach(a=>a.addEventListener('click',()
 /* « Lire le carnet » descend jusqu'au papier */
 document.querySelector('.lire').addEventListener('click',ev=>{ev.preventDefault();
   document.getElementById('carnet').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+
+/* Cliquer une date copie le lien vers ce jour */
+document.getElementById('carnet').addEventListener('click',ev=>{
+  const a=ev.target.closest('h3>a');if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;
+  ev.preventDefault();history.replaceState(null,'',a.hash);
+  navigator.clipboard?.writeText(location.href).then(()=>{a.dataset.ok=COPIE;setTimeout(()=>delete a.dataset.ok,1600)},()=>{});
+});

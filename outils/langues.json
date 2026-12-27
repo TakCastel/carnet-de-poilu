@@ -44,7 +44,8 @@
   "alt_og": "Le carnet manuscrit d’Alcide Déglisière et la frise de ses jours de guerre, de 1914 à 1919.",
   "guerre": "Première Guerre mondiale",
   "verdun": "Bataille de Verdun",
-  "histo": "Historique du 341e régiment d’infanterie"
+  "histo": "Historique du 341e régiment d’infanterie",
+  "copie": "Lien copié"
  },
  "en": {
   "nom": "English",
@@ -96,7 +97,8 @@
   "alt_og": "The handwritten notebook of Alcide Déglisière and a chart of his days at war, 1914 to 1919.",
   "guerre": "World War I",
   "verdun": "Battle of Verdun",
-  "histo": "From the history of the 341st Infantry Regiment"
+  "histo": "From the history of the 341st Infantry Regiment",
+  "copie": "Link copied"
  },
  "de": {
   "nom": "Deutsch",
@@ -148,7 +150,8 @@
   "alt_og": "Das handschriftliche Tagebuch von Alcide Déglisière und die Übersicht seiner Kriegstage, 1914 bis 1919.",
   "guerre": "Erster Weltkrieg",
   "verdun": "Schlacht um Verdun",
-  "histo": "Aus der Geschichte des 341. Infanterieregiments"
+  "histo": "Aus der Geschichte des 341. Infanterieregiments",
+  "copie": "Link kopiert"
  },
  "it": {
   "nom": "Italiano",
@@ -200,7 +203,8 @@
   "alt_og": "Il taccuino manoscritto di Alcide Déglisière e la cronologia dei suoi giorni di guerra, dal 1914 al 1919.",
   "guerre": "Prima guerra mondiale",
   "verdun": "Battaglia di Verdun",
-  "histo": "Dalla storia del 341º reggimento di fanteria"
+  "histo": "Dalla storia del 341º reggimento di fanteria",
+  "copie": "Link copiato"
  },
  "es": {
   "nom": "Español",
@@ -252,6 +256,7 @@
   "alt_og": "El cuaderno manuscrito de Alcide Déglisière y la cronología de sus días de guerra, de 1914 a 1919.",
   "guerre": "Primera Guerra Mundial",
   "verdun": "Batalla de Verdún",
-  "histo": "De la historia del 341.º regimiento de infantería"
+  "histo": "De la historia del 341.º regimiento de infantería",
+  "copie": "Enlace copiado"
  }
 }

@@ -170,7 +170,8 @@ def construire(lang):
             if d: ouvrir(d); prev = max(prev,d)
             ident = f' id="j{d}"' if d and d not in vus else ''
             if d: vus.add(d)
-            lab = f'<h3><time datetime="{d}"><span>{U['jours'][d.weekday()]}</span> {jour(d.day)}</time></h3>' if d else ''
+            lien_o,lien_f = (f'<a href="#j{d}">','</a>') if ident else ('','')
+            lab = f'<h3>{lien_o}<time datetime="{d}"><span>{U['jours'][d.weekday()]}</span> {jour(d.day)}</time>{lien_f}</h3>' if d else ''
             corps.append(f'<article{ident}>{lab}<div>{para(b["p"])}</div></article>')
             if d==D.date(1915,8,28): corps.append('<figure><img src="'+B+'img/carnet-aout-1915.jpg" width="1000" height="1542" loading="lazy" alt="'+U["alt"]+'"><figcaption>'+U['legende_photo']+'</figcaption></figure>')
         elif b['k']=='titre':

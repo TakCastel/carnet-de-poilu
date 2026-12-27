@@ -64,6 +64,10 @@ article{display:grid;grid-template-columns:112px minmax(0,60ch);margin-bottom:va
 article>div{grid-column:2}
 h3{margin:0;font:400 30px/var(--c) var(--gothique)}
 h3 span{font-size:20px}
+h3>a{position:relative;text-decoration:none}
+h3>a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+h3>a[data-ok]::after{content:attr(data-ok);position:absolute;left:0;bottom:calc(100% + 2px);background:var(--encre);color:#fff;font-size:20px;line-height:1;padding:7px 10px 6px;white-space:nowrap}
+.perm h3>a[data-ok]::after{background:#fff;color:var(--bleu)}
 article:not(:has(h3)){margin-top:calc(var(--c)*-1)}
 article:target h3,.vide:target{color:#c01820}
 .vide{display:block;font:400 17px/15px var(--gothique);color:var(--gris)}
