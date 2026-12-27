@@ -75,7 +75,7 @@ h3>a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underlin
 h3>a[data-ok]::after{content:attr(data-ok);position:absolute;left:0;bottom:calc(100% + 2px);background:var(--encre);color:#fff;font-size:20px;line-height:1;padding:7px 10px 6px;white-space:nowrap}
 .perm h3>a[data-ok]::after{background:#fff;color:var(--bleu)}
 article:not(:has(h3)){margin-top:calc(var(--c)*-1)}
-article:target h3,.vide:target{color:#c01820}
+article.vise h3,.vide.vise{color:#c01820}
 .vide{display:block;font:400 17px/15px var(--gothique);color:var(--gris)}
 article + .vide{margin-top:0}
 .vide + article,.vide + aside,.vide + .titre{margin-top:var(--c)}
@@ -95,7 +95,7 @@ figcaption{font-style:italic;font-size:18px}
 /* Permission : le papier disparaît */
 .perm{background:var(--bleu);color:#fff}
 .perm .vide{color:#c5d0f3}
-.perm article:target h3,.perm .vide:target{color:#ffd24d}
+.perm article.vise h3,.perm .vide.vise{color:#ffd24d}
 .perm ::selection{background:#fff;color:var(--bleu)}
 .perm :focus-visible{outline-color:#fff}
 

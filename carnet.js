@@ -4,7 +4,11 @@ const iso=i=>new Date(DEB+i*J).toISOString().slice(0,10);
 const dire=i=>new Date(DEB+i*J).toLocaleDateString(LG==='en'?'en-GB':LG,{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(/ 1 /,LG==='fr'?' 1er ':' 1 ');
 const el=i=>document.getElementById('j'+iso(i));
 const cible=i=>{for(let k=i;k>=0;k--){const e=el(k);if(e)return e}};
-const aller=(i,adresse=true)=>{const e=cible(i);if(!e)return;e.scrollIntoView({block:'start'});if(adresse)history.replaceState(null,'','#'+e.id)};
+/* Le jour visé passe en rouge */
+const viser=e=>{document.querySelector('.vise')?.classList.remove('vise');e?.classList.add('vise')};
+const aller=(i,adresse=true)=>{const e=cible(i);if(!e)return;viser(e);e.scrollIntoView({block:'start'});if(adresse)history.replaceState(null,'','#'+e.id)};
+const depuisAdresse=()=>viser(/^#j\d/.test(location.hash)?document.getElementById(location.hash.slice(1)):null);
+depuisAdresse();addEventListener('hashchange',depuisAdresse);
 
 /* Couverture : survoler un jour le fait lire, cliquer y mène */
 const lu=document.querySelector('.lu');
@@ -72,9 +76,9 @@ document.querySelector('.lire').addEventListener('click',ev=>{ev.preventDefault(
 /* Cliquer une date copie le lien vers ce jour */
 document.getElementById('carnet').addEventListener('click',ev=>{
   const a=ev.target.closest('h3>a');if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;
-  ev.preventDefault();history.replaceState(null,'',a.hash);
+  ev.preventDefault();history.replaceState(null,'',a.hash);viser(a.closest('article'));
   navigator.clipboard?.writeText(location.href).then(()=>{a.dataset.ok=COPIE;setTimeout(()=>delete a.dataset.ok,1600)},()=>{});
 });
 
 /* Retour en haut : la page est trop longue pour un défilement animé */
-haut.addEventListener('click',()=>{history.replaceState(null,'',location.pathname);scrollTo(0,0);document.querySelector('.lire').focus({preventScroll:true})});
+haut.addEventListener('click',()=>{history.replaceState(null,'',location.pathname);viser(null);scrollTo(0,0);document.querySelector('.lire').focus({preventScroll:true})});
