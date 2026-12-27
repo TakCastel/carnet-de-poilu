@@ -120,11 +120,14 @@ function toile(cv){
         cx.globalAlpha=Math.min(1,(k/m-1)*8);cx.fillStyle='#3b3f45';cx.save();cx.translate(x,y);cx.rotate(g);cx.lineWidth=3;cx.strokeStyle=PAPIER;cx.strokeText(q.nom,0,-10);cx.fillText(q.nom,0,-10);cx.restore()}
       cx.globalAlpha=1;cx.textAlign='left'}
     /* Le chemin parcouru : l'ancien s'efface, le récent est net */
-    monde();const n=Math.floor(o.u),p=tete(o.u),r=Math.max(0,n-o.recent);
+    monde();const n=Math.floor(o.u),p=tete(o.u),FONDU=o.recent?16:0,r=Math.max(0,n-o.recent-FONDU),net=Math.max(r,n-o.recent);
     const lot=(de,a,al,w)=>{cx.globalAlpha=al;const L=[];for(let i=Math.max(1,de);i<=a;i++)if(voit(E[i].b))L.push(E[i]);
-      if(al>.8){cx.strokeStyle=PAPIER;cx.lineWidth=(w+2.4)/k;for(const e of L)cx.stroke(e.path)}
+      if(al>.8&&w>2){cx.globalAlpha=(al-.8)*5;cx.strokeStyle=PAPIER;cx.lineWidth=(w+2.4)/k;for(const e of L)cx.stroke(e.path);cx.globalAlpha=al}
       cx.lineWidth=w/k;for(const bleu of[false,true]){cx.strokeStyle=bleu?BLEU:ENCRE;for(const e of L)if(e.bleu===bleu)cx.stroke(e.path)}cx.globalAlpha=1};
-    lot(1,r,o.vieux,o.grand&&!o.point?2.1:1.3);lot(r+1,n,1,2.8);
+    lot(1,r,o.vieux,o.grand&&!o.point?2.1:1.3);
+    /* Entre les deux, chaque trajet pâlit et s'affine au fil du voyage */
+    for(let i=r+1;i<=net;i++){const v=Math.max(0,Math.min(1,(o.u-o.recent-i)/FONDU)),f=v*v*(3-2*v);lot(i,i,1+(o.vieux-1)*f,2.8-1.5*f)}
+    lot(net+1,n,1,2.8);
     if(n<N&&o.u>n){const e=E[n+1];cx.beginPath();for(let q=0;q<p.k;q++)cx[q?'lineTo':'moveTo'](e.p[q].x,e.p[q].y);cx.lineTo(p.x,p.y);cx.strokeStyle=e.bleu?BLEU:ENCRE;cx.lineWidth=2.8/k;cx.stroke()}
     ecran();
     /* Villages, villes et forts, du fond vers le devant */
