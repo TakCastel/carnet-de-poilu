@@ -46,7 +46,7 @@ function suivre(){
   haut.classList.toggle('on',scrollY>innerHeight*.6);
   const y=scrollY+innerHeight*.3;let a=0,b=rep.length-1;
   while(a<b){const m=(a+b+1)>>1;rep[m][0]<=y?a=m:b=m-1}
-  const i=rep[a]?rep[a][1]:0;if(i!==ici){ici=i;dessiner()}
+  const i=rep[a]?rep[a][1]:0;if(i!==ici){ici=i;dessiner();dispatchEvent(new CustomEvent('jour',{detail:i}))}
 }
 const pos=ev=>{const r=cv.getBoundingClientRect(),f=large.matches?(ev.clientY-r.top)/r.height:(ev.clientX-r.left)/r.width;return Math.max(0,Math.min(V.length-1,Math.floor(f*V.length)))};
 let tient=false;
@@ -82,3 +82,9 @@ document.getElementById('carnet').addEventListener('click',ev=>{
 
 /* Retour en haut : la page est trop longue pour un défilement animé */
 haut.addEventListener('click',()=>{history.replaceState(null,'',location.pathname);viser(null);scrollTo(0,0);document.querySelector('.lire').focus({preventScroll:true})});
+
+/* La carte n'est chargée que s'il y a la place de l'afficher */
+const jourLu=()=>ici,placeCarte=matchMedia('(min-width:1180px)');
+const charger=()=>{if(!placeCarte.matches)return;placeCarte.removeEventListener('change',charger);
+  document.body.append(Object.assign(document.createElement('script'),{src:document.querySelector('.carte').dataset.js}))};
+placeCarte.addEventListener('change',charger);charger();

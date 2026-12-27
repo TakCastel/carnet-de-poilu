@@ -199,7 +199,7 @@ def construire(lang):
     val = dict(FRISE=frise(),CORPS='\n'.join(corps),NAV=nav.rstrip(','),B=B,LANG=lang,HREFLANG=alt,CHOIX=choix,URL=adr(lang),NOTE=f'<p class="note">{U["note"]}</p>' if U['note'] else '')
     # le numéro change avec le fichier : le navigateur ne ressert jamais une vieille version
     empreinte = lambda f: hashlib.md5((R/f).read_bytes()).hexdigest()[:8]
-    val.update(V_CSS=empreinte('style.css'),V_JS=empreinte('carnet.js'))
+    val.update(V_CSS=empreinte('style.css'),V_JS=empreinte('carnet.js'),V_CARTE=empreinte('carte.js'),V_DONNEES=empreinte('carte.json'))
     val['OG_LANGUES'] = '\n'.join(f'<meta property="og:locale:alternate" content="{LANGUES[l]["locale"]}">' for l in LANGUES if l!=lang)
     livre = {'@context':'https://schema.org','@type':'Book','name':U['titre_page'],'description':U['desc'],'url':adr(lang),'inLanguage':lang,'isAccessibleForFree':True,
         'image':f'{base}img/partage-{lang}.jpg','author':{'@type':'Person','name':'Alcide Déglisière'},'temporalCoverage':'1914-07-31/1919-02-02',

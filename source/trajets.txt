@@ -1,0 +1,239 @@
+1914-07-31 Hauts Chemins
+1914-08-03 La Horgne>Villers-sur-le-Mont>Boulzicourt>Charleville-Mézières
+1914-08-04 Verdun>Jardin-Fontaine
+1914-08-06 Thierville-sur-Meuse
+1914-08-10 Fort du Rozelier>Thierville-sur-Meuse
+1914-09-06 Charny-sur-Meuse
+1914-09-07 Fort de Marre>Charny-sur-Meuse
+1914-09-09 Bois Bourrus
+1914-09-11 Marre
+1914-09-25 Cumières>Marre
+1914-10-06 Mort-Homme>Marre
+1914-10-08 Bois Bourrus>Thierville-sur-Meuse>Verdun>Belrupt-en-Verdunois>Fort du Rozelier>Haudiomont
+1914-10-18 Verdun>Haudiomont
+1914-10-31 Champlon>Haudiomont
+1914-11-08 Ville-en-Woëvre
+1914-11-09 Hennemont
+1914-11-11 Ville-en-Woëvre
+1914-11-12 Haudiomont
+1914-11-16 Ville-en-Woëvre
+1914-11-17 Manheulles>Hennemont
+1914-11-23 Haudiomont
+1914-11-29 Pintheville>Haudiomont
+1914-11-30 Hennemont
+1914-12-07 Haudiomont
+1914-12-14 Hennemont
+1914-12-21 Haudiomont
+1914-12-25 Ville-en-Woëvre
+1914-12-27 Hennemont
+1915-01-04 Pintheville>Haudiomont
+1915-01-18 Riaville>Haudiomont
+1915-01-22 Braquis>Haudiomont
+1915-01-25 Hennemont
+1915-02-01 Haudiomont>Châtillon-sous-les-Côtes>Haudiomont
+1915-02-05 Ronvaux>Watronville>Haudiomont
+1915-02-08 Hennemont
+1915-02-15 Haudiomont>Pintheville>Haudiomont
+1915-02-17 Pintheville>Haudiomont
+1915-02-21 Riaville>Haudiomont
+1915-02-22 Hennemont
+1915-03-01 Haudiomont
+1915-03-02 Riaville>Haudiomont
+1915-03-04 Bonzée>Haudiomont
+1915-04-01 Braquis
+1915-04-10 Gussainville>Braquis
+1915-04-20 Saint-Maurice
+1915-04-29 Braquis
+1915-04-30 Ronvaux>Sommedieue>Haudainville
+1915-05-02 Saint-Maurice
+1915-05-04 Gussainville
+1915-05-09 Braquis
+1915-05-11 Herméville-en-Woëvre>Moranville>Eix>Fort de Tavannes>Fleury-devant-Douaumont
+1915-05-22 Souville
+1915-06-05 Caserne Miribel
+1915-06-06 Caserne Marceau
+1915-07-06 Souville>Fort de Tavannes>Moulainville>Belrupt-en-Verdunois>Caserne Marceau
+1915-07-27 Belrupt-en-Verdunois>Haudainville>Verdun>Caserne Marceau
+1915-08-24 Fleury-devant-Douaumont>Caserne Marceau
+1915-08-25 Fleury-devant-Douaumont>Dieppe-sous-Douaumont>Bezonvaux
+1915-08-29 Maucourt-sur-Orne
+1915-09-10 Cote 242
+1915-09-18 Bezonvaux
+1915-09-22 Maucourt-sur-Orne
+1915-09-27 Dieppe-sous-Douaumont>Maucourt-sur-Orne
+1915-09-30 Bezonvaux
+1915-10-01 Dieppe-sous-Douaumont>Maucourt-sur-Orne
+1915-10-05 Dieppe-sous-Douaumont>Bezonvaux>Maucourt-sur-Orne
+1915-10-08 Dieppe-sous-Douaumont>Bezonvaux>Maucourt-sur-Orne
+1915-10-20 Dieppe-sous-Douaumont
+1915-10-21 Mogeville>Fleury-devant-Douaumont
+1915-10-23 Douaumont>Fleury-devant-Douaumont
+1915-10-26 Vaux-devant-Damloup>Fleury-devant-Douaumont
+1915-10-27 Mogeville
+1915-11-02 Dieppe-sous-Douaumont
+1915-11-07 Vaux-devant-Damloup>Dieppe-sous-Douaumont
+1915-11-08 Grand Chênas
+1915-11-14 Bezonvaux
+1915-11-20 Grand Chênas
+1915-11-21 Dieppe-sous-Douaumont>Verdun>Sainte-Menehould>Bar-le-Duc>Châlons-en-Champagne>Épernay>Château-Thierry>Meaux>Le Raincy>Noisy-le-Sec>Le Bourget>Chantilly>Creil>Clermont>Amiens>Abbeville>Boulogne-sur-Mer>Calais
+1915-11-30 Boulogne-sur-Mer>Abbeville>Amiens>Creil>Paris>Château-Thierry>Épernay>Châlons-en-Champagne>Bar-le-Duc
+1915-12-05 Verdun>Mogeville
+1915-12-08 Dieppe-sous-Douaumont
+1915-12-14 Mogeville
+1915-12-21 Fleury-devant-Douaumont
+1915-12-28 Dieppe-sous-Douaumont
+1915-12-29 Mogeville>Dieppe-sous-Douaumont
+1916-01-04 Mogeville
+1916-01-11 Fleury-devant-Douaumont
+1916-01-16 Vaux-devant-Damloup>Fleury-devant-Douaumont
+1916-01-18 Dieppe-sous-Douaumont>Mogeville>Dieppe-sous-Douaumont
+1916-01-23 Fleury-devant-Douaumont
+1916-01-25 Mogeville
+1916-02-01 Fleury-devant-Douaumont
+1916-02-02 Bezonvaux>Fleury-devant-Douaumont
+1916-02-04 Souville
+1916-02-05 Bezonvaux>Souville
+1916-02-07 Vaux-devant-Damloup>Souville
+1916-02-08 Dieppe-sous-Douaumont
+1916-02-09 Mogeville>Dieppe-sous-Douaumont
+1916-02-13 Mogeville
+1916-02-20 Caserne Chevert>Souville>Caserne Marceau>Souville
+1916-02-28 Vaux-devant-Damloup
+1916-02-29 Fort de Tavannes
+1916-03-02 Belrupt-en-Verdunois>Belleray
+1916-03-05 Haudainville>Belleray
+1916-03-06 Dugny-sur-Meuse>Senoncourt-les-Maujouy
+1916-03-07 Souilly>Senoncourt-les-Maujouy
+1916-03-11 Souilly>Saint-André-en-Barrois>Les Charmontois>Givry-en-Argonne
+1916-03-15 Remicourt>Épense>Les Charmontois>Givry-en-Argonne
+1916-03-17 Les Charmontois>Givry-en-Argonne
+1916-04-21 Le Vieil-Dampierre>Givry-en-Argonne
+1916-06-04 Le Châtelier>Givry-en-Argonne
+1916-06-22 Les Charmontois>Senard>Brizeaux>Èvres>Nubécourt>Heippes>Souilly>Osches
+1916-06-23 Vadelaincourt>Lempire-aux-Bois>Landrecourt>Regret
+1916-07-14 Nixéville>Lemmes>Souilly>Heippes>Rignaucourt>Beauzée>Sommaisne>Villotte-devant-Louppy>Laheycourt>Revigny-sur-Ornain>Vitry-le-François>Châlons-en-Champagne>Épernay>Paris>Creil>Clermont>Breteuil>Ailly-sur-Noye>Amiens>Abbeville>Boulogne-sur-Mer>Calais
+1916-07-16 Audruicq>Watten>Saint-Omer>Arques>Blendecques>Heuringhem
+1916-07-17 Arques>Heuringhem
+1916-07-22 Wittes>Roquetoire>Racquinghem>Heuringhem
+1916-07-24 Blendecques>Lottinghen>Desvres>Samer>Abbeville>Amiens>Creil>Chantilly>Paris
+1916-07-25 Coulommiers>La Ferté-Gaucher>Esternay>Sézanne>Fère-Champenoise>Vitry-le-François>Revigny-sur-Ornain>Landrecourt>Regret
+1916-07-31 Landrecourt
+1916-08-29 Lemmes>Souilly>Revigny-sur-Ornain>Saint-Dizier
+1916-10-29 Blercourt
+1916-12-11 Cote 304
+1917-01-10 La Grange-aux-Bois
+1917-06-04 Paris>Choisy-le-Roi>Paris>Le Raincy>Montfermeil
+1917-06-05 Le Raincy>Noisy-le-Sec>Paris
+1917-06-06 Saint-Denis>Enghien-les-Bains>Paris>Coulommiers>La Ferté-Gaucher>Esternay>Sézanne>Fère-Champenoise>Vitry-le-François>Revigny-sur-Ornain
+1917-06-08 Saint-Dizier>Revigny-sur-Ornain>Givry-en-Argonne>Sainte-Menehould>La Grange-aux-Bois
+1917-06-10 Les Islettes>Lochères
+1917-06-30 Aubréville>Lochères
+1917-07-05 Les Islettes
+1917-07-08 Sainte-Menehould>Givry-en-Argonne>Revigny-sur-Ornain>Vitry-le-François>Châlons-en-Champagne>Épernay>Meaux>Vaires-sur-Marne
+1917-07-09 Chelles>Nogent-sur-Marne>Villeneuve-Saint-Georges>Juvisy-sur-Orge>Orléans>Blois>Tours>Angers>Nantes
+1917-07-10 Savenay>Saint-Nazaire
+1917-07-12 Nantes>Saint-Julien-de-Concelles
+1917-07-15 Ancenis>Angers>Saumur>Tours
+1917-07-16 Joué-lès-Tours
+1917-07-20 Tours>Blois>Orléans>Noisy-le-Sec>Château-Thierry>Épernay>Châlons-en-Champagne>Vitry-le-François>Revigny-sur-Ornain
+1917-07-21 Givry-en-Argonne>Sainte-Menehould>Les Islettes>La Grange-aux-Bois
+1917-07-30 Lochères
+1917-08-05 Les Islettes>Lochères
+1917-09-03 Les Islettes>La Grange-aux-Bois>Sainte-Menehould>Givry-en-Argonne>Revigny-sur-Ornain
+1917-09-04 Jessains>Troyes>Auxerre>Bourges>Vierzon>Saint-Pierre-des-Corps>Châtellerault>Poitiers>Angoulême>Coutras>Libourne>Bordeaux
+1917-09-06 Dax>Bayonne>Biarritz
+1917-09-07 Bayonne>Biarritz
+1917-09-09 Bayonne>Orthez>Lourdes
+1917-09-10 Tarbes>Lannemezan>Montréjeau>Saint-Gaudens>Muret>Toulouse
+1917-09-11 Carcassonne>Narbonne>Béziers>Agde>Sète>Montpellier>Nîmes>Tarascon>Arles
+1917-09-16 Tarascon>Avignon>Orange>Montélimar>Valence>Vienne>Lyon>Villefranche-sur-Saône>Mâcon>Chalon-sur-Saône>Gray>Chalindrey>Langres>Chaumont>Revigny-sur-Ornain
+1917-09-17 Sainte-Menehould>La Grange-aux-Bois
+1917-10-10 Mailly-le-Camp
+1917-10-18 Trouans>Grandville>Lhuître>Mailly-le-Camp
+1917-10-23 Poivres>Mailly-le-Camp
+1917-10-26 Sommesous>Haussimont>Lenharrée>Normée>Clamanges
+1917-10-27 Pierre-Morains>Étoges>Champaubert>La Chapelle-sous-Orbais
+1917-10-28 Montmort-Lucy>Saint-Martin-d'Ablois>Boursault
+1917-10-29 Damery>Mareuil-sur-Ay>Épernay>Châlons-en-Champagne>Vitry-le-François>Saint-Dizier>Chaumont>Langres
+1917-10-30 Gray>Auxonne>Saint-Jean-de-Losne>Louhans>Saint-Amour>Bourg-en-Bresse>Ambérieu-en-Bugey>Culoz>Aix-les-Bains>Chambéry>Modane
+1917-10-31 Turin>Santhià>Vercelli>Milan>Rezzato
+1917-11-03 Mazzano>Nuvolera>Paitone
+1917-11-04 Gavardo
+1917-11-08 Vobarno>Sabbio Chiese>Barghe>Nozza
+1917-11-14 Barghe>Nozza
+1917-11-19 Vestone>Lavenone>Idro>Nozza
+1917-11-22 Barghe>Vobarno>Gavardo
+1917-11-26 Lonato>Peschiera>Vérone>Soave>Montebello Vicentino>Vicence>Castelnovo
+1917-12-01 Caldogno>San Pietro in Gu
+1917-12-02 Cittadella
+1917-12-03 Rossano Veneto>Riese>Altivole>Caerano di San Marco
+1917-12-16 Onigo di Piave
+1918-01-06 Cornuda>Coste di Maser
+1918-01-08 Crespignaga>Castelfranco Veneto
+1918-01-09 Vérone>Milan>Turin>Modane
+1918-01-11 Lyon>Arles
+1918-01-13 Lyon>Paris
+1918-01-16 Saint-Denis>Marly-le-Roi
+1918-01-18 Paris
+1918-01-21 Lyon>Arles
+1918-01-25 Camargue>Arles
+1918-01-27 Toulon>Nice>Vintimille>Gênes>Milan>Vérone
+1918-01-28 Vicence>Cittadella>Vicence>Montebello Vicentino>Montorso
+1918-02-12 Montebello Vicentino>Caldiero>Sommacampagna>Custoza>Santa Lucia di Valeggio
+1918-03-05 Pozzo Moretto
+1918-03-11 Santa Lucia di Valeggio
+1918-03-16 Salionze>Santa Lucia di Valeggio
+1918-03-24 Salionze>Santa Lucia di Valeggio
+1918-03-27 Salionze>Ponti sul Mincio
+1918-03-28 San Martino della Battaglia>Rivoltella>Desenzano
+1918-03-29 Sirmione>Rivoltella>Desenzano>Lonato
+1918-03-30 Milan>Turin
+1918-03-31 Modane>Montmélian>Chambéry>Aix-les-Bains>Culoz>Ambérieu-en-Bugey
+1918-04-01 Sens>Versailles>Chambly>Esches>Beauvais
+1918-04-02 Luchy
+1918-04-05 Francastel>Conty>Essertaux>Saint-Sauflieu>Grattepanche>Estrées-sur-Noye
+1918-04-08 Jumel>Ailly-sur-Noye>Louvrechy
+1918-04-14 Ferme Sébastopol
+1918-04-19 Louvrechy>Berny-sur-Noye
+1918-04-22 Louvrechy>Mailly-Raineval
+1918-05-03 Berny-sur-Noye
+1918-05-06 Ailly-sur-Noye>Berny-sur-Noye
+1918-05-11 Ferme Sébastopol
+1918-05-12 Mailly-Raineval
+1918-05-16 Louvrechy>Berny-sur-Noye>Oresmaux>Essertaux>Lawarde
+1918-05-20 Flers-sur-Noye>Essertaux>Saint-Sauflieu>Prouzel
+1918-05-22 Conty>Beauvais
+1918-05-23 Creil>Villiers-le-Bel>Le Bourget>Noisy-le-Sec>Coulommiers>Sézanne>Sommesous>Vitry-le-François>Revigny-sur-Ornain>Bar-le-Duc>Nançois-sur-Ornain
+1918-05-24 Toul>Gondreville
+1918-06-04 Paris
+1918-06-06 Saint-Dizier
+1918-06-09 Les Islettes
+1918-08-16 Bras-sur-Meuse
+1918-10-18 Nice>Cannes>Nice
+1918-10-20 Monaco>Nice
+1918-10-21 Levens>Nice
+1918-10-23 Toulon
+1918-10-24 La Seyne-sur-Mer>Toulon>Marseille>Arles
+1918-10-26 Valence>La Sône
+1918-10-28 Valence
+1918-10-29 Lyon>Chalon-sur-Saône>Gray>Chaumont>Favresse
+1918-10-30 Saint-Hilaire-au-Temple>Mourmelon-le-Grand
+1918-11-12 Saint-Hilaire-au-Temple>Dampierre-au-Temple>Suippes>Sainte-Menehould>La Grange-aux-Bois
+1918-11-13 Vienne-la-Ville>Vienne-le-Château>Autry>Challerange>Monthois>Saint-Morel
+1918-11-14 Savigny-sur-Aisne>Vouziers>Ballay>Quatre-Champs>Le Chesne>Bouvellemont>Hauts Chemins
+1918-11-15 Baâlons>Hauts Chemins
+1918-11-18 Bouvellemont>Hauts Chemins
+1918-11-26 Poix-Terron>Hauts Chemins
+1918-11-27 Montigny-sur-Vence>Raillicourt>Launois-sur-Vence>Neuvizy>Rethel
+1918-12-06 Inaumont>Rethel
+1918-12-07 Poix-Terron>Hauts Chemins
+1918-12-19 Poix-Terron>Terron-lès-Vendresse
+1918-12-20 Hauts Chemins
+1918-12-23 Bouvellemont>Chagny>Jonval>Hauts Chemins
+1919-01-16 Poix-Terron>Rethel>Reims>Paris>Romilly-sur-Seine
+1919-01-17 Connantre>Favresse>Saint-Dizier
+1919-01-19 Nancy>Houdemont
+1919-01-23 Nancy>Ludres>Houdemont
+1919-01-26 Nancy>Revigny-sur-Ornain>Châlons-en-Champagne
+1919-01-29 Suippes>Pauvres>Rethel>Poix-Terron>Hauts Chemins>Omont>Vendresse>Omicourt>Sedan>Omicourt
+1919-02-02 Vendresse>Omont>Hauts Chemins
