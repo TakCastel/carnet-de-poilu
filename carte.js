@@ -148,10 +148,10 @@ function toile(cv){
         pris.push([a,b-m,a+w,b+m]);cx.lineWidth=3.5;cx.strokeStyle=PAPIER;cx.strokeText(v.n,a,b);cx.fillStyle=v.c?'#24282d':'#6d7177';cx.fillText(v.n,a,b);break}}}
     if(o.point){cx.fillStyle=ROUGE;cx.beginPath();cx.arc(sx(p.x),sy(p.y),5.5,0,7);cx.fill();cx.lineWidth=2;cx.strokeStyle=PAPIER;cx.stroke()}
     /* Cadre gradué */
-    const c=o.grand?9:6;cx.fillStyle=PAPIER;cx.fillRect(0,0,larg,c);cx.fillRect(0,haut-c,larg,c);cx.fillRect(0,0,c,haut);cx.fillRect(larg-c,0,c,haut);cx.fillStyle=ENCRE;
-    const q=pas/2;for(let i=Math.floor(lon(X0)/q);i*q<lon(X1);i++)if(i%2){const a=Math.max(c,sx(X(i*q))),b=Math.min(larg-c,sx(X((i+1)*q)));if(b>a){cx.fillRect(a,c-4,b-a,3);cx.fillRect(a,haut-c+1,b-a,3)}}
-    for(let i=Math.floor(lat(Y1)/q);i*q<lat(Y0);i++)if(i%2){const b=Math.min(haut-c,sy(Y(i*q))),a=Math.max(c,sy(Y((i+1)*q)));if(b>a){cx.fillRect(c-4,a,3,b-a);cx.fillRect(larg-c+1,a,3,b-a)}}
-    cx.strokeStyle=ENCRE;cx.lineWidth=1;for(const m of[c-4.5,c-.5])cx.strokeRect(m,m,larg-2*m,haut-2*m);
+    const c=o.grand?7:5,e=c-1;cx.fillStyle=PAPIER;cx.fillRect(0,0,larg,c);cx.fillRect(0,haut-c,larg,c);cx.fillRect(0,0,c,haut);cx.fillRect(larg-c,0,c,haut);cx.fillStyle=ENCRE;
+    const q=pas/2;for(let i=Math.floor(lon(X0)/q);i*q<lon(X1);i++)if(i%2){const a=Math.max(0,sx(X(i*q))),b=Math.min(larg,sx(X((i+1)*q)));if(b>a){cx.fillRect(a,0,b-a,e);cx.fillRect(a,haut-e,b-a,e)}}
+    for(let i=Math.floor(lat(Y1)/q);i*q<lat(Y0);i++)if(i%2){const b=Math.min(haut,sy(Y(i*q))),a=Math.max(0,sy(Y((i+1)*q)));if(b>a){cx.fillRect(0,a,e,b-a);cx.fillRect(larg-e,a,e,b-a)}}
+    cx.strokeStyle=ENCRE;cx.lineWidth=1;cx.strokeRect(e+.5,e+.5,larg-2*e-1,haut-2*e-1);cx.fillRect(0,haut-1,larg,1);
     if(o.grand)ornements(k,larg,haut,c,lat(t.cam.y));
   };
   /* Rose des vents et échelle */
