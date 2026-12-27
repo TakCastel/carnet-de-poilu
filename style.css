@@ -42,6 +42,7 @@ h1 span{display:block}
 .langues a:hover{border-color:var(--gris)}
 .langues a[aria-current]{border-color:var(--encre)}
 .note{padding:0 var(--c) calc(var(--c)*2) var(--regle);background:var(--papier);font-size:17px;color:#3a4248}
+.note a{color:inherit}
 
 /* Règle : la même frise, debout, pour naviguer */
 .regle{position:fixed;left:0;top:0;bottom:0;width:72px;z-index:3;background:var(--papier);visibility:hidden}
