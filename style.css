@@ -75,7 +75,8 @@ article + .vide{margin-top:0}
 /* Ce qu'il a ajouté plus tard, de mémoire */
 .souvenir{margin:var(--c) 0 calc(var(--c)*2) 112px;max-width:34em;font-style:italic;font-size:29px;line-height:calc(var(--c)*1.3333)}
 .souvenir p + p{margin-top:calc(var(--c)*.6667)}
-.histo{margin:0 0 var(--c) 112px;max-width:60ch;font-size:17px;line-height:calc(var(--c)*.8);color:#3a4248}
+.histo{margin:0 0 var(--c) 112px;max-width:34em;font-size:18px;line-height:var(--c);color:#3a4248}
+.histo h4{margin:0;font:400 24px/var(--c) var(--gothique);color:var(--encre)}
 figure{margin:var(--c) 0 calc(var(--c)*2) 112px;width:min(560px,100% - 112px)}
 figure img{display:block;width:100%;height:auto}
 figcaption{font-style:italic;font-size:18px}

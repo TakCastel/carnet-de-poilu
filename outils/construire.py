@@ -179,7 +179,7 @@ def construire(lang):
             corps.append(f'<h3 class="titre">{tit(b["t"])}'+(f'<small>{tit(b["s"])}</small>' if b['s'] else '')+'</h3>')
         elif b['k']=='sous': corps.append(f'<p class="sous">{T(b["t"])}</p>')
         elif b['k']=='souvenir': corps.append(f'<aside class="souvenir">{para(b["p"])}</aside>')
-        elif b['k']=='histo': corps.append(f'<aside class="histo">{para(b["p"])}</aside>')
+        elif b['k']=='histo': corps.append(f'<aside class="histo"><h4>{U["histo"]}</h4>{para(b["p"])}</aside>')
         elif b['k']=='lettre':
             if b['i']==0:
                 vides(prev+J,D.date(1916,12,11)); prev = D.date(1916,12,11); couverts.add(prev); vol[prev]=640
