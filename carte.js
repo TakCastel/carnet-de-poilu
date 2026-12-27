@@ -133,7 +133,7 @@ function toile(cv){
     /* Villages, villes et forts, du fond vers le devant */
     const ech=(o.grand?larg>700?1.15:.95:.82)*Math.min(1.5,.72+k/60),haie=o.grand?1:1.35,poses=[];
     for(const v of villages){const al=Math.min(1,(k/haie-v.k)/(v.k*.12));if(al<=0)continue;const x=sx(v.x),y=sy(v.y);if(x<-40||x>larg+40||y<-10||y>haut+40)continue;poses.push([v,x,y,al])}
-    const pris=[],voisins=[];
+    const pris=[],voisins=[];if(o.grand){const R=larg>700?46:26;pris.push([larg-2*R-46,0,larg,2*R+56],[0,haut-60,larg>700?200:130,haut])}
     if(poses.length){const V=poses.slice().sort((a,b)=>a[2]-b[2]),w=SX*ech,h=SY*ech;for(const[v,x,y,al]of V){cx.globalAlpha=al*(v.c?1:.62);cx.drawImage(dessins[v.t][v.g],x-w/2,y-SOL*ech+3*ech,w,h);const l=LARG[v.t]*ech/2;if(al>.5)(v.c?pris:voisins).push([x-l,y-13*ech,x+l,y+3*ech])}cx.globalAlpha=1}
     const pose=new Map(poses.filter(p=>p[3]>.5).map(p=>[p[0],p]));
     /* Noms des étapes : dans l'ordre donné, jamais deux l'un sur l'autre */
@@ -169,24 +169,19 @@ function toile(cv){
   };
   return t;
 }
-/* Étapes voisines, et le coin où il vit en ce moment */
-function alentours(u,avant,apres,rayon){
-  const t=tete(u),n=Math.floor(u),b=[t.x,t.y,t.x,t.y];
-  for(let i=Math.max(0,n-14);i<=Math.min(N,n+6);i++)if((i>=n-avant&&i<=n+apres)||Math.hypot(E[i].x-t.x,E[i].y-t.y)<rayon){b[0]=Math.min(b[0],E[i].x);b[1]=Math.min(b[1],E[i].y);b[2]=Math.max(b[2],E[i].x);b[3]=Math.max(b[3],E[i].y)}
-  return b;
-}
+/* Cadres fixes : le voyage est découpé en régions, et la carte ne change de cadre que d'une région à l'autre.
+   Le découpage retenu est celui qui coûte le moins, entre changer souvent (prix) et regarder de trop loin (au-delà de mini km). */
+const decouper=(ratio,mini,prix)=>{const C=[0],P=[0],G=[];
+  for(let j=0;j<=N;j++){let b=[1e9,1e9,-1e9,-1e9],m=1e9;for(let i=j;i>=0;i--){const q=E[i].b||[E[i].x,E[i].y,E[i].x,E[i].y];b=[Math.min(b[0],q[0]),Math.min(b[1],q[1]),Math.max(b[2],q[2]),Math.max(b[3],q[3])];
+    const v=C[i]+prix+(j-i+1)*.16*Math.log(Math.max(1,Math.max((b[2]-b[0])*ratio,b[3]-b[1])/mini));if(v<m){m=v;P[j+1]=i;G[j]=b}}C[j+1]=m}
+  const o=[];for(let j=N+1;j>0;j=P[j])for(let i=P[j];i<j;i++)o[i]=G[j-1];return o};
 const recents=(u,q)=>{const n=Math.floor(u),o=[E[Math.round(u)]];for(let i=n;i>=Math.max(0,n-q);i--)o.push(E[i]);return o};
 const amorti=(dt,v)=>calme.matches?1:1-Math.exp(-dt/v);
 
 /* ---------- Petite carte : elle avance et recule avec la lecture ---------- */
 {
   const T=toile(boite.querySelector('canvas')),nom=boite.querySelector('strong');let u=0,but=0,av=0,af=0;
-  /* Cadres fixes : le voyage est découpé en régions, et la carte ne change de cadre que d'une région à l'autre.
-     Le découpage retenu est celui qui coûte le moins, entre changer souvent et regarder de trop loin. */
-  const cadres=(()=>{const C=[0],P=[0],G=[];
-    for(let j=0;j<=N;j++){let b=[1e9,1e9,-1e9,-1e9],m=1e9;for(let i=j;i>=0;i--){const q=E[i].b||[E[i].x,E[i].y,E[i].x,E[i].y];b=[Math.min(b[0],q[0]),Math.min(b[1],q[1]),Math.max(b[2],q[2]),Math.max(b[3],q[3])];
-      const v=C[i]+5+(j-i+1)*.16*Math.log(Math.max(1,Math.max(b[2]-b[0],b[3]-b[1])/40));if(v<m){m=v;P[j+1]=i;G[j]=b}}C[j+1]=m}
-    const o=[];for(let j=N+1;j>0;j=P[j])for(let i=P[j];i<j;i++)o[i]=G[j-1];return o})();
+  const cadres=decouper(1,40,5);
   const visible=()=>boite.classList.contains('on')&&large.matches;
   const image=h=>{
     const dt=Math.max(0,Math.min(50,h-av));av=h;
@@ -221,12 +216,13 @@ const amorti=(dt,v)=>calme.matches?1:1-Math.exp(-dt/v);
   const H=[0];for(let i=1;i<=N;i++)H.push(H[i-1]+.5+Math.sqrt(E[i].km)/5);
   const DUREE=100000,km=[0];for(let i=1;i<=N;i++)km.push(km[i-1]+E[i].km*Math.cos(Math.atan(Math.sinh(-E[i].y/4183)))/Math.cos(49*Math.PI/180));
   const nb=new Intl.NumberFormat(document.documentElement.lang);
+  let R=null,forme=0;const regions=()=>{const f=Math.round(T.haut/T.larg*10)/10;if(!R||f!==forme){forme=f;R=decouper(f,70,4.5)}return R};
   let joue=false,fige=-1,s=0,u=N,av=0,af=0,vu=false;const FIN=V.length-1;
   const avance=()=>{const c=s*H[N];let a=0,b=N;while(a<b){const m=(a+b+1)>>1;H[m]<=c?a=m:b=m-1}return a>=N?N:a+(c-H[a])/(H[a+1]-H[a])};
   const image=h=>{
     const dt=Math.max(0,Math.min(50,h-av));av=h;
     if(joue){s=Math.min(1,s+dt/DUREE);u=avance();if(s>=1)arreter()}
-    const pres=joue||fige>=0,pose=T.viser(joue||fige>=0?T.cadrer(alentours(u,3,5,60),Math.min(260,T.larg*.34,T.haut*.4),70):T.cadrer(tout,Math.min(120,T.larg*.14),70),joue?amorti(dt,480):amorti(dt,700));
+    const pres=joue||fige>=0,pose=T.viser(joue||fige>=0?T.cadrer(regions()[Math.min(N,Math.ceil(u-.02))],Math.min(150,T.larg*.2,T.haut*.24),110):T.cadrer(tout,Math.min(120,T.larg*.14),70),amorti(dt,650));
     T.peindre({u,vieux:pres?.38:1,recent:pres?12:0,noms:pres?recents(u,24):REPERES,police:T.larg>700?17:14,point:pres,grand:true});
     const e=E[Math.round(u)],n=Math.floor(u),a=pres?e.n:bouton.dataset.environ.replace('{}',nb.format(Math.round(km[N]/100)*100)),b=pres?dire(joue?e.j:fige)+', '+nb.format(Math.round(km[n]/10)*10)+' km':'';
     if(lieu.textContent!==a)lieu.textContent=a;if(quand.textContent!==b)quand.textContent=b;

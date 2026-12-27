@@ -41,7 +41,7 @@ h1 span{display:block}
 .langues a{text-decoration:none;padding:8px 0 6px;border-bottom:3px solid transparent}
 .langues a:hover{border-color:var(--gris)}
 .langues a[aria-current]{border-color:var(--encre)}
-.note{padding:0 var(--c) calc(var(--c)*2) var(--regle);background:var(--papier);font-size:17px;color:#3a4248}
+.note{padding:calc(var(--c)*2) var(--c) calc(var(--c)*2) var(--regle);background:var(--papier);font-size:17px;color:#3a4248}
 .note a{color:inherit}
 
 /* Règle : la même frise, debout, pour naviguer */
@@ -70,12 +70,13 @@ select{font:18px var(--romain)}
 }
 
 /* Tout son parcours */
-.parcours{background:var(--papier);padding:calc(var(--c)*2) calc(var(--c)*2) calc(var(--c)*3) var(--regle)}
+.parcours{background:var(--papier);padding:calc(var(--c)*2) 0 0}
+.parcours>h2,.parcours>p{padding-inline:var(--regle)}
 .parcours h2{font:400 clamp(56px,8vw,140px)/.95 var(--gothique);margin:0 0 calc(var(--c)*.6)}
 .parcours>p{margin-bottom:var(--c)}
-.grande{background:#fcfcfa;outline:1px solid var(--encre)}
-.grande canvas{display:block;width:100%;height:min(70vh,860px)}
-.grande .viseur{width:calc(100% - 40px);height:124px;margin:14px 20px 0;cursor:ew-resize;touch-action:pan-y}
+.grande{background:#fcfcfa;border-block:1px solid var(--encre);height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column}
+.grande canvas{display:block;width:100%;flex:1;min-height:0}
+.grande .viseur{flex:none;width:calc(100% - 40px);height:124px;margin:14px 20px 0;cursor:ew-resize;touch-action:pan-y}
 .barre{display:flex;align-items:center;gap:24px;padding:16px 20px;min-height:84px}
 .barre button{flex:none;min-width:5.4em;font:400 26px/1 var(--gothique);background:var(--encre);color:#fff;border:0;border-radius:0;padding:14px 20px 12px;cursor:pointer}
 .barre button:hover{background:var(--bleu)}
@@ -163,9 +164,6 @@ figcaption{font-style:italic;font-size:18px}
   .adieu{padding-inline:20px}
   .adieu div{font-size:22px;line-height:33px}
   .fin p{font-size:23px;line-height:32px}
-  .parcours{padding-inline:20px}
-  .grande{margin-inline:-20px}
-  .grande canvas{height:58vh}
   .grande .viseur{height:104px}
   .barre{align-items:flex-start;gap:16px;height:112px;padding-right:80px}
   .barre button{width:116px;height:54px;min-width:0;padding-inline:0}
