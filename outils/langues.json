@@ -48,12 +48,13 @@
   "copie": "Lien copié",
   "haut": "Retour en haut",
   "carte": "Carte de ses déplacements",
-  "credit": "Fond : Natural Earth, IGN. Routes : © OpenStreetMap",
   "parcours": "Tout son parcours",
-  "parcours2": "De la mobilisation au retour chez lui, étape par étape. En bleu, ses permissions.",
+  "parcours2": "Les trajets en bleu sont ses permissions.",
   "jouer": "Rejouer",
   "arreter": "Arrêter",
-  "environ": "Environ {} km"
+  "environ": "Environ {} km",
+  "suite": "Continuer",
+  "viser": "Choisir un jour sur la frise"
  },
  "en": {
   "nom": "English",
@@ -109,12 +110,13 @@
   "copie": "Link copied",
   "haut": "Back to top",
   "carte": "Map of his movements",
-  "credit": "Base map: Natural Earth, IGN. Roads: © OpenStreetMap",
   "parcours": "His whole journey",
-  "parcours2": "From mobilisation to his return home, stop by stop. In blue, his leave.",
+  "parcours2": "The journeys in blue are his leave.",
   "jouer": "Replay",
   "arreter": "Stop",
-  "environ": "About {} km"
+  "environ": "About {} km",
+  "suite": "Continue",
+  "viser": "Choose a day on the timeline"
  },
  "de": {
   "nom": "Deutsch",
@@ -170,12 +172,13 @@
   "copie": "Link kopiert",
   "haut": "Nach oben",
   "carte": "Karte seiner Wege",
-  "credit": "Karte: Natural Earth, IGN. Straßen: © OpenStreetMap",
   "parcours": "Sein ganzer Weg",
-  "parcours2": "Von der Mobilmachung bis zur Heimkehr, Station für Station. Blau: sein Urlaub.",
+  "parcours2": "Die blauen Strecken sind seine Fahrten in den Heimaturlaub.",
   "jouer": "Abspielen",
   "arreter": "Anhalten",
-  "environ": "Rund {} km"
+  "environ": "Rund {} km",
+  "suite": "Weiter",
+  "viser": "Einen Tag auf der Zeitleiste wählen"
  },
  "it": {
   "nom": "Italiano",
@@ -231,12 +234,13 @@
   "copie": "Link copiato",
   "haut": "Torna su",
   "carte": "Mappa dei suoi spostamenti",
-  "credit": "Sfondo: Natural Earth, IGN. Strade: © OpenStreetMap",
   "parcours": "Tutto il suo percorso",
-  "parcours2": "Dalla mobilitazione al ritorno a casa, tappa per tappa. In blu, le sue licenze.",
+  "parcours2": "I tragitti in blu sono le sue licenze.",
   "jouer": "Rivedi",
   "arreter": "Ferma",
-  "environ": "Circa {} km"
+  "environ": "Circa {} km",
+  "suite": "Continua",
+  "viser": "Scegli un giorno sulla linea del tempo"
  },
  "es": {
   "nom": "Español",
@@ -292,11 +296,12 @@
   "copie": "Enlace copiado",
   "haut": "Volver arriba",
   "carte": "Mapa de sus desplazamientos",
-  "credit": "Fondo: Natural Earth, IGN. Carreteras: © OpenStreetMap",
   "parcours": "Todo su recorrido",
-  "parcours2": "De la movilización a la vuelta a casa, etapa por etapa. En azul, sus permisos.",
+  "parcours2": "Los trayectos en azul son sus permisos.",
   "jouer": "Reproducir",
   "arreter": "Parar",
-  "environ": "Unos {} km"
+  "environ": "Unos {} km",
+  "suite": "Continuar",
+  "viser": "Elegir un día en la línea del tiempo"
  }
 }

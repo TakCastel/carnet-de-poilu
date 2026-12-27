@@ -56,12 +56,11 @@ select{font:18px var(--romain)}
 /* Carte, sur grand écran seulement */
 .carte{display:none}
 @media(min-width:1180px){
-  .carte{--l:clamp(250px,21vw,380px);display:block;position:fixed;right:24px;top:24px;width:var(--l);z-index:3;background:var(--encre);color:#fff;visibility:hidden}
+  .carte{--l:clamp(250px,21vw,380px);display:block;position:fixed;right:24px;top:24px;width:var(--l);z-index:3;background:#fcfcfa;color:var(--encre);outline:1px solid var(--encre);visibility:hidden}
   .carte.on{visibility:visible}
   .carte canvas{display:block;width:100%;height:min(calc(var(--l)*1.15),calc(100vh - 250px))}
-  .carte p{padding:12px 14px 0;font:400 30px/30px var(--gothique);min-height:42px}
+  .carte p{padding:12px 14px 10px;font:400 30px/30px var(--gothique);min-height:42px}
   .carte strong{font-weight:400}
-  .carte small{display:block;padding:10px 14px 10px;font-size:13px;line-height:16px;color:#9aa2a9}
   main .mois{padding-right:calc(clamp(250px,21vw,380px) + 54px)}
   main .titre{font-size:clamp(44px,4.6vw,84px)}
 }
@@ -70,15 +69,14 @@ select{font:18px var(--romain)}
 .parcours{background:var(--papier);padding:calc(var(--c)*2) calc(var(--c)*2) calc(var(--c)*3) var(--regle)}
 .parcours h2{font:400 clamp(56px,8vw,140px)/.95 var(--gothique);margin:0 0 calc(var(--c)*.6)}
 .parcours>p{margin-bottom:var(--c)}
-.parcours>small{display:block;font-size:14px;line-height:20px;color:var(--gris);padding-top:10px}
-.grande{background:var(--encre);color:#fff}
-.grande canvas{display:block;width:100%;height:min(76vh,860px)}
+.grande{background:#fcfcfa;outline:1px solid var(--encre)}
+.grande canvas{display:block;width:100%;height:min(70vh,860px)}
+.grande .viseur{width:calc(100% - 40px);height:124px;margin:14px 20px 0;cursor:ew-resize;touch-action:pan-y}
 .barre{display:flex;align-items:center;gap:24px;padding:16px 20px;min-height:84px}
-.barre button{flex:none;min-width:5.4em;font:400 26px/1 var(--gothique);background:#fff;color:var(--encre);border:0;border-radius:0;padding:14px 20px 12px;cursor:pointer}
-.barre button:hover{background:#7f9cff}
-.barre :focus-visible{outline-color:#fff}
+.barre button{flex:none;min-width:5.4em;font:400 26px/1 var(--gothique);background:var(--encre);color:#fff;border:0;border-radius:0;padding:14px 20px 12px;cursor:pointer}
+.barre button:hover{background:var(--bleu)}
 .barre strong{display:block;font:400 30px/30px var(--gothique)}
-.barre time{display:block;font:400 19px/22px var(--gothique);color:#c3c9ce}
+.barre time{display:block;font:400 19px/22px var(--gothique);color:var(--gris)}
 
 /* Retour en haut */
 .haut{position:fixed;right:24px;bottom:24px;z-index:3;width:52px;height:52px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:var(--encre);color:var(--papier);cursor:pointer;visibility:hidden}
@@ -160,7 +158,10 @@ figcaption{font-style:italic;font-size:18px}
   .fin p{font-size:23px;line-height:32px}
   .parcours{padding-inline:20px}
   .grande{margin-inline:-20px}
-  .grande canvas{height:62vh}
+  .grande canvas{height:58vh}
+  .grande .viseur{height:104px}
+  .barre{padding-right:88px}
+  .barre button{min-width:0;padding-inline:16px}
   .titre{line-height:1}
   .pied{grid-template-columns:1fr;gap:16px}
   .lu{min-height:72px}

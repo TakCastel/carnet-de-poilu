@@ -47,11 +47,11 @@
 <nav class="regle" aria-label="{{NAV_LABEL}}"><canvas></canvas><output></output>
   <label>{{ALLER}} <select></select></label></nav>
 <button class="haut" type="button" aria-label="{{HAUT}}" title="{{HAUT}}"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21V4M4 12l8-8 8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
-<aside class="carte" aria-label="{{CARTE}}" data-src="{{B}}carte.json?v={{V_DONNEES}}" data-js="{{B}}carte.js?v={{V_CARTE}}"><canvas aria-hidden="true"></canvas><p><strong></strong></p><small>{{CREDIT}}</small></aside>
+<aside class="carte" aria-label="{{CARTE}}" data-src="{{B}}carte.json?v={{V_DONNEES}}" data-js="{{B}}carte.js?v={{V_CARTE}}"><canvas aria-hidden="true"></canvas><p><strong></strong></p></aside>
 <main id="carnet">
 {{CORPS}}
 <section class="parcours" id="parcours"><h2>{{PARCOURS}}</h2><p>{{PARCOURS2}}</p>
-<div class="grande"><canvas role="img" aria-label="{{CARTE}}"></canvas><div class="barre"><button type="button" data-jouer="{{JOUER}}" data-arreter="{{ARRETER}}" data-environ="{{ENVIRON}}">{{JOUER}}</button><p><strong></strong> <time></time></p></div></div><small>{{CREDIT}}</small></section>
+<div class="grande"><canvas role="img" aria-label="{{CARTE}}"></canvas><canvas class="viseur" role="slider" tabindex="0" aria-label="{{VISER}}"></canvas><div class="barre"><button type="button" data-suite="{{SUITE}}" data-jouer="{{JOUER}}" data-arreter="{{ARRETER}}" data-environ="{{ENVIRON}}">{{JOUER}}</button><p><strong></strong> <time></time></p></div></div></section>
 {{NOTE}}</main>
 <script>const RIEN="{{RIEN}}",COPIE="{{COPIE}}",NAV="{{NAV}}"</script>
 <script src="{{B}}carnet.js?v={{V_JS}}"></script>

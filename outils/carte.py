@@ -16,6 +16,8 @@ V = json.loads((R/'source/voies.json').read_text('utf8'))
 voies = {}                       # « lieu-lieu » : tracé le long des rails
 for k,p in V.items():
     a,b = k.split('>'); voies[f'{noms.index(a)}-{noms.index(b)}'] = p
-d = dict(voies=voies,lieux=[[NOM.get(n,n),*L[n]] for n in noms],etapes=etapes,fond=json.loads((R/'source/fond.json').read_text('utf8')))
+G = json.loads((R/'source/villages.json').read_text('utf8'))
+for g in G: g[0] = NOM.get(g[0],g[0])
+d = dict(voies=voies,villages=G,lieux=[[NOM.get(n,n),*L[n]] for n in noms],etapes=etapes,fond=json.loads((R/'source/fond.json').read_text('utf8')))
 (R/'carte.json').write_text(json.dumps(d,ensure_ascii=False,separators=(',',':')),'utf8')
 print(len(noms),'lieux,',len(etapes),'étapes')

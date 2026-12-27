@@ -70,14 +70,16 @@ for f in json.load(open('ne/geojson/ne_10m_land.geojson'))['features']:
             xs=[p[0] for p in c];ys=[p[1] for p in c];dedans=max(xs)>R0[0] and min(xs)<R0[2] and max(ys)>R0[1] and min(ys)<R0[3]
             if not dedans and (max(xs)-min(xs))*(max(ys)-min(ys))<.15: continue
         if len(c)>8: h=len(c)//2;s=simp(c[:h+1],.006)[:-1]+simp(c[h:]+c[:1],.006);terre.append(flat(alleger(s)))
-eau=[];vus=set()
+eau=[];rivieres=[];vus=set()
 for fn in('ne_10m_rivers_lake_centerlines','ne_10m_rivers_europe'):
     for f in json.load(open(f'ne/geojson/{fn}.geojson'))['features']:
         g=f['geometry']
         if not g: continue
         for ln in(g['coordinates'] if g['type']=='MultiLineString' else [g['coordinates']]):
-            P=[p[:2] for p in ln if R0[0]<p[0]<R0[2] and R0[1]<p[1]<R0[3]]
-            if len(P)>3: eau.append(flat(simp(P,.004)))
+            P=[p[:2] for p in ln if -11<p[0]<24 and 37<p[1]<56]
+            if len(P)>3:
+                q={k.lower():v for k,v in f['properties'].items()};b=q.get('name_fr') or q.get('name') or ''
+                eau.append(flat(simp(P,.004 if any(R0[0]<p[0]<R0[2] and R0[1]<p[1]<R0[3] for p in P) else .04)));rivieres.append([b]+[q.get('name_'+l) or b for l in('en','de','it','es')] if b else 0)
 lac=[]
 for fn in('ne_10m_lakes','ne_10m_lakes_europe'):
     for f in json.load(open(f'ne/geojson/{fn}.geojson'))['features']:
@@ -85,9 +87,27 @@ for fn in('ne_10m_lakes','ne_10m_lakes_europe'):
         if not g: continue
         for poly in(g['coordinates'] if g['type']=='MultiPolygon' else [g['coordinates']]):
             P=[p[:2] for p in poly[0]]
-            if all(R0[0]<p[0]<R0[2] and R0[1]<p[1]<R0[3] for p in P): 
+            if all(-11<p[0]<24 and 37<p[1]<56 for p in P) and (max(p[0] for p in P)-min(p[0] for p in P)>.12 or all(R0[0]<p[0]<R0[2] and R0[1]<p[1]<R0[3] for p in P)): 
                 s=simp(P[:len(P)//2+1],.003)[:-1]+simp(P[len(P)//2:],.003)
                 if len(s)>5:lac.append(flat(s))
-vil=[round(v*1000) for k,c in C.items() for x in c if x[2][:2] in('55','51','08','80','52','54') for v in x[:2]]
-json.dump(dict(terre=terre,eau=eau,lac=lac),open('fond.json','w'),separators=(',',':'))
-print(len(L),'lieux',len(terre),len(eau),len(lac),len(vil)//2)
+# montagnes : petits reliefs semés au hasard, sans se toucher, dans chaque massif
+import random
+random.seed(1914);monts=[]
+def dedans(x,y,r):
+    c=False
+    for (a,b),(d,e) in zip(r,r[1:]+r[:1]):
+        if (b>y)!=(e>y) and x<(d-a)*(y-b)/(e-b)+a:c=not c
+    return c
+GR={'ALPS':(3,.30),'PYRENEES':(3,.24),'Massif Central':(1,.36),'Jura':(2,.20),'Vosges':(2,.17),'APPENNINI':(2,.30),'Ardennes':(0,.26),'Cord. Cantábrica':(2,.3),'Corse':(2,.3),'Cambrian Mts.':(1,.3),'Dinaric Alps':(2,.34)}
+for f in json.load(open('ne/geojson/ne_10m_geography_regions_polys.geojson'))['features']:
+    p={k.lower():v for k,v in f['properties'].items()};g=f['geometry']
+    if p.get('name') not in GR: continue
+    t,ec=GR[p['name']];r=[q[:2] for q in max((g['coordinates'] if g['type']=='MultiPolygon' else [g['coordinates']]),key=lambda q:len(q[0]))[0]]
+    xs=[q[0] for q in r];ys=[q[1] for q in r];ici=[]
+    for _ in range(6000):
+        x,y=random.uniform(min(xs),max(xs)),random.uniform(min(ys),max(ys))
+        if x<22 and dedans(x,y,r) and all(((x-a)*.7)**2+((y-b)*1.25)**2>ec*ec*.55 for a,b,_ in ici): ici.append((x,y,t))
+    monts+=ici
+monts.sort(key=lambda m:-m[1])
+print(len(monts),'reliefs')
+json.dump(dict(terre=terre,eau=eau,rivieres=rivieres,lac=lac,monts=[v for m in monts for v in(round(m[0]*1000),round(m[1]*1000),m[2])]),open('fond.json','w'),ensure_ascii=False,separators=(',',':'))
