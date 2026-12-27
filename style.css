@@ -20,7 +20,7 @@ a{color:inherit}
 
 /* Couverture : toute la guerre d'un coup d'œil */
 .une{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:clamp(18px,2.4vw,40px)}
-h1{font:400 clamp(58px,min(10.1vw,17vh),190px)/.86 var(--gothique);margin:0 0 clamp(22px,3vw,48px);letter-spacing:-.005em}
+h1{font:400 clamp(58px,min(10.1vw,15.5vh),190px)/.86 var(--gothique);margin:0 0 clamp(22px,3vw,48px);letter-spacing:-.005em}
 h1 span{display:block}
 .frise{flex:1;display:flex;flex-direction:column;gap:6px;min-height:300px}
 .an{flex:1;position:relative;display:flex;align-items:flex-end;min-height:0;cursor:pointer}
@@ -36,6 +36,13 @@ h1 span{display:block}
 .lire{font:400 30px/1 var(--gothique);background:var(--encre);color:var(--papier);text-decoration:none;padding:14px 22px 13px}
 .lire:hover{background:var(--bleu)}
 
+/* Langues */
+.langues{display:flex;flex-wrap:wrap;gap:4px 22px;font:400 24px/1 var(--gothique);margin:0 0 clamp(12px,1.6vw,24px)}
+.langues a{text-decoration:none;padding:8px 0 6px;border-bottom:3px solid transparent}
+.langues a:hover{border-color:var(--gris)}
+.langues a[aria-current]{border-color:var(--encre)}
+.note{padding:0 var(--c) calc(var(--c)*2) var(--regle);background:var(--papier);font-size:17px;color:#3a4248}
+
 /* Règle : la même frise, debout, pour naviguer */
 .regle{position:fixed;left:0;top:0;bottom:0;width:72px;z-index:3;background:var(--papier);visibility:hidden}
 .regle.on{visibility:visible}
@@ -49,8 +56,8 @@ select{font:18px var(--romain)}
 /* Le carnet, sur ses petits carreaux */
 main{background:linear-gradient(var(--carreau) 1px,transparent 1px) 0 0/100% var(--c),linear-gradient(90deg,var(--carreau) 1px,transparent 1px) 0 0/var(--c) 100%,var(--papier);border-top:1px solid var(--encre)}
 .mois{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);padding:0 var(--c) 0 var(--regle)}
-.mois>h2{position:sticky;top:0;align-self:start;margin:0;padding-top:calc(var(--c)*2);font:400 84px/calc(var(--c)*2.5) var(--gothique)}
-.mois>h2 small{display:block;font-size:42px;line-height:var(--c)}
+.mois>h2{position:sticky;top:0;align-self:start;margin:0;padding:calc(var(--c)*2) 0 calc(var(--c)*2);font:400 84px/calc(var(--c)*2.5) var(--gothique)}
+.mois>h2 small{display:block;font-size:42px;line-height:var(--c);margin-top:12px}
 .jours{padding:calc(var(--c)*2) 0 var(--c)}
 article{display:grid;grid-template-columns:112px minmax(0,60ch);margin-bottom:var(--c)}
 article>div{grid-column:2}
@@ -99,7 +106,7 @@ figcaption{font-style:italic;font-size:18px}
   .regle output{top:50px;left:0;transform:translateX(-50%)}
   .mois{display:block;padding:0 20px}
   .mois>h2{top:44px;z-index:2;padding:8px 20px 4px;margin:0 -20px;background:var(--papier);font-size:44px;line-height:44px}
-  .mois>h2 small{display:inline;font-size:26px}
+  .mois>h2 small{display:inline;font-size:26px;margin:0}
   .perm>h2{background:var(--bleu)}
   html{scroll-padding-top:116px}
   .jours{padding-top:var(--c)}
