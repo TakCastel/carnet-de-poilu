@@ -12,6 +12,10 @@ for l in (R/'source/trajets.txt').read_text('utf8').splitlines():
     for p in l[11:].strip().split('>'):
         i = noms.index(p)
         if not etapes or etapes[-1][1]!=i: etapes.append([j,i])
-d = dict(lieux=[[NOM.get(n,n),*L[n]] for n in noms],etapes=etapes,fond=json.loads((R/'source/fond.json').read_text('utf8')))
+V = json.loads((R/'source/voies.json').read_text('utf8'))
+voies = {}                       # « lieu-lieu » : tracé le long des rails
+for k,p in V.items():
+    a,b = k.split('>'); voies[f'{noms.index(a)}-{noms.index(b)}'] = p
+d = dict(voies=voies,lieux=[[NOM.get(n,n),*L[n]] for n in noms],etapes=etapes,fond=json.loads((R/'source/fond.json').read_text('utf8')))
 (R/'carte.json').write_text(json.dumps(d,ensure_ascii=False,separators=(',',':')),'utf8')
 print(len(noms),'lieux,',len(etapes),'étapes')

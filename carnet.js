@@ -32,6 +32,8 @@ montrer(Math.round((Date.UTC(1914,8,8)-DEB)/J));
 /* Règle */
 const haut=document.querySelector('.haut'),regle=document.querySelector('.regle'),cv=regle.querySelector('canvas'),out=regle.querySelector('output'),cx=cv.getContext('2d');
 const large=matchMedia('(min-width:901px)');
+/* Ligne de lecture : juste sous la date affichée en haut de l'écran */
+const LIGNE=()=>large.matches?90:140;
 let ici=0,rep=[];
 function reperes(){rep=[...document.querySelectorAll('[id^=j19]')].map(e=>[e.getBoundingClientRect().top+scrollY,Math.round((Date.parse(e.id.slice(1))-DEB)/J)])}
 function dessiner(){
@@ -44,9 +46,9 @@ function dessiner(){
 function suivre(){
   regle.classList.toggle('on',scrollY>innerHeight*.6);
   haut.classList.toggle('on',scrollY>innerHeight*.6);
-  const y=scrollY+innerHeight*.3;let a=0,b=rep.length-1;
+  const y=scrollY+LIGNE();let a=0,b=rep.length-1;
   while(a<b){const m=(a+b+1)>>1;rep[m][0]<=y?a=m:b=m-1}
-  const i=rep[a]?rep[a][1]:0;if(i!==ici){ici=i;dessiner();dispatchEvent(new CustomEvent('jour',{detail:i}))}
+  const i=rep[a]?rep[a][1]:0;if(i!==ici){ici=i;dessiner()}
 }
 const pos=ev=>{const r=cv.getBoundingClientRect(),f=large.matches?(ev.clientY-r.top)/r.height:(ev.clientX-r.left)/r.width;return Math.max(0,Math.min(V.length-1,Math.floor(f*V.length)))};
 let tient=false;
@@ -84,7 +86,9 @@ document.getElementById('carnet').addEventListener('click',ev=>{
 haut.addEventListener('click',()=>{history.replaceState(null,'',location.pathname);viser(null);scrollTo(0,0);document.querySelector('.lire').focus({preventScroll:true})});
 
 /* La carte n'est chargée que s'il y a la place de l'afficher */
-const jourLu=()=>ici,placeCarte=matchMedia('(min-width:1180px)');
+const lecture=()=>{const y=scrollY+LIGNE();let a=0,b=rep.length-1;while(a<b){const m=(a+b+1)>>1;rep[m][0]<=y?a=m:b=m-1}
+  const h=rep[a],s=rep[a+1];return h?{jour:h[1],part:Math.max(0,s?(y-h[0])/(s[0]-h[0]):1)}:{jour:0,part:0}};
+const placeCarte=matchMedia('(min-width:1180px)');
 const charger=()=>{if(!placeCarte.matches)return;placeCarte.removeEventListener('change',charger);
   document.body.append(Object.assign(document.createElement('script'),{src:document.querySelector('.carte').dataset.js}))};
 placeCarte.addEventListener('change',charger);charger();

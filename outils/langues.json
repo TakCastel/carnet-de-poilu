@@ -47,8 +47,6 @@
   "histo": "Historique du 341e régiment d’infanterie",
   "copie": "Lien copié",
   "haut": "Retour en haut",
-  "jouer": "Rejouer tout le voyage",
-  "arreter": "Arrêter",
   "carte": "Carte de ses déplacements",
   "credit": "Fond : Natural Earth, IGN"
  },
@@ -105,8 +103,6 @@
   "histo": "From the history of the 341st Infantry Regiment",
   "copie": "Link copied",
   "haut": "Back to top",
-  "jouer": "Replay the whole journey",
-  "arreter": "Stop",
   "carte": "Map of his movements",
   "credit": "Base map: Natural Earth, IGN"
  },
@@ -163,8 +159,6 @@
   "histo": "Aus der Geschichte des 341. Infanterieregiments",
   "copie": "Link kopiert",
   "haut": "Nach oben",
-  "jouer": "Ganze Reise abspielen",
-  "arreter": "Anhalten",
   "carte": "Karte seiner Wege",
   "credit": "Karte: Natural Earth, IGN"
  },
@@ -221,8 +215,6 @@
   "histo": "Dalla storia del 341º reggimento di fanteria",
   "copie": "Link copiato",
   "haut": "Torna su",
-  "jouer": "Rivedi tutto il viaggio",
-  "arreter": "Ferma",
   "carte": "Mappa dei suoi spostamenti",
   "credit": "Sfondo: Natural Earth, IGN"
  },
@@ -279,8 +271,6 @@
   "histo": "De la historia del 341.º regimiento de infantería",
   "copie": "Enlace copiado",
   "haut": "Volver arriba",
-  "jouer": "Reproducir todo el viaje",
-  "arreter": "Parar",
   "carte": "Mapa de sus desplazamientos",
   "credit": "Fondo: Natural Earth, IGN"
  }

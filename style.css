@@ -61,10 +61,6 @@ select{font:18px var(--romain)}
   .carte canvas{display:block;width:100%;height:min(calc(var(--l)*1.15),calc(100vh - 250px))}
   .carte p{padding:12px 14px 0;font:400 30px/30px var(--gothique);min-height:42px}
   .carte strong{font-weight:400}
-  .carte time{display:block;font-size:19px;line-height:22px;color:#c3c9ce}
-  .carte button{font:400 20px/1 var(--gothique);color:#fff;background:none;border:0;border-bottom:2px solid #fff;padding:6px 0 3px;margin:6px 14px 0;cursor:pointer}
-  .carte button:hover{color:#ffd24d;border-color:#ffd24d}
-  .carte :focus-visible{outline-color:#fff}
   .carte small{display:block;padding:10px 14px 10px;font-size:13px;line-height:16px;color:#9aa2a9}
   main .mois{padding-right:calc(clamp(250px,21vw,380px) + 54px)}
   main .titre{font-size:clamp(44px,4.6vw,84px)}
