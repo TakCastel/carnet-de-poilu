@@ -45,7 +45,8 @@
   "guerre": "Première Guerre mondiale",
   "verdun": "Bataille de Verdun",
   "histo": "Historique du 341e régiment d’infanterie",
-  "copie": "Lien copié"
+  "copie": "Lien copié",
+  "haut": "Retour en haut"
  },
  "en": {
   "nom": "English",
@@ -98,7 +99,8 @@
   "guerre": "World War I",
   "verdun": "Battle of Verdun",
   "histo": "From the history of the 341st Infantry Regiment",
-  "copie": "Link copied"
+  "copie": "Link copied",
+  "haut": "Back to top"
  },
  "de": {
   "nom": "Deutsch",
@@ -151,7 +153,8 @@
   "guerre": "Erster Weltkrieg",
   "verdun": "Schlacht um Verdun",
   "histo": "Aus der Geschichte des 341. Infanterieregiments",
-  "copie": "Link kopiert"
+  "copie": "Link kopiert",
+  "haut": "Nach oben"
  },
  "it": {
   "nom": "Italiano",
@@ -204,7 +207,8 @@
   "guerre": "Prima guerra mondiale",
   "verdun": "Battaglia di Verdun",
   "histo": "Dalla storia del 341º reggimento di fanteria",
-  "copie": "Link copiato"
+  "copie": "Link copiato",
+  "haut": "Torna su"
  },
  "es": {
   "nom": "Español",
@@ -257,6 +261,7 @@
   "guerre": "Primera Guerra Mundial",
   "verdun": "Batalla de Verdún",
   "histo": "De la historia del 341.º regimiento de infantería",
-  "copie": "Enlace copiado"
+  "copie": "Enlace copiado",
+  "haut": "Volver arriba"
  }
 }

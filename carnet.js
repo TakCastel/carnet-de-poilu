@@ -26,7 +26,7 @@ document.querySelectorAll('.an').forEach(an=>{
 montrer(Math.round((Date.UTC(1914,8,8)-DEB)/J));
 
 /* Règle */
-const regle=document.querySelector('.regle'),cv=regle.querySelector('canvas'),out=regle.querySelector('output'),cx=cv.getContext('2d');
+const haut=document.querySelector('.haut'),regle=document.querySelector('.regle'),cv=regle.querySelector('canvas'),out=regle.querySelector('output'),cx=cv.getContext('2d');
 const large=matchMedia('(min-width:901px)');
 let ici=0,rep=[];
 function reperes(){rep=[...document.querySelectorAll('[id^=j19]')].map(e=>[e.getBoundingClientRect().top+scrollY,Math.round((Date.parse(e.id.slice(1))-DEB)/J)])}
@@ -39,6 +39,7 @@ function dessiner(){
 }
 function suivre(){
   regle.classList.toggle('on',scrollY>innerHeight*.6);
+  haut.classList.toggle('on',scrollY>innerHeight*.6);
   const y=scrollY+innerHeight*.3;let a=0,b=rep.length-1;
   while(a<b){const m=(a+b+1)>>1;rep[m][0]<=y?a=m:b=m-1}
   const i=rep[a]?rep[a][1]:0;if(i!==ici){ici=i;dessiner()}
@@ -74,3 +75,6 @@ document.getElementById('carnet').addEventListener('click',ev=>{
   ev.preventDefault();history.replaceState(null,'',a.hash);
   navigator.clipboard?.writeText(location.href).then(()=>{a.dataset.ok=COPIE;setTimeout(()=>delete a.dataset.ok,1600)},()=>{});
 });
+
+/* Retour en haut : la page est trop longue pour un défilement animé */
+haut.addEventListener('click',()=>{history.replaceState(null,'',location.pathname);scrollTo(0,0);document.querySelector('.lire').focus({preventScroll:true})});
