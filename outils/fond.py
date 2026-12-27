@@ -110,4 +110,14 @@ for f in json.load(open('ne/geojson/ne_10m_geography_regions_polys.geojson'))['f
     monts+=ici
 monts.sort(key=lambda m:-m[1])
 print(len(monts),'reliefs')
+# noms des grands fleuves : la source mélange les langues
+T={'Meuse':'Meuse Meuse Maas Mosa Mosa','Moselle':'Moselle Moselle Mosel Mosella Mosela','Rhin':'Rhin Rhine Rhein Reno Rin','Rhône':'Rhône Rhône Rhône Rodano Ródano','Danube':'Danube Danube Donau Danubio Danubio',
+'Escaut':'Escaut Scheldt Schelde Schelda Escalda','Pô':'Pô Po Po Po Po','Loire':'Loire Loire Loire Loira Loira','Seine':'Seine Seine Seine Senna Sena','Garonne':'Garonne Garonne Garonne Garonna Garona','Marne':'Marne Marne Marne Marna Marne',
+'Saône':'Saône Saône Saône Saona Saona','Dordogne':'Dordogne Dordogne Dordogne Dordogna Dordoña','Tamise':'Tamise Thames Themse Tamigi Támesis','Tibre':'Tibre Tiber Tiber Tevere Tíber','Tage':'Tage Tagus Tajo Tago Tajo','Èbre':'Èbre Ebro Ebro Ebro Ebro','Adige':'Adige Adige Etsch Adige Adigio',
+'Adour':'Adour Adour Adour Adour Adour','Aar':'Aar Aare Aare Aar Aar','Durance':'Durance Durance Durance Durance Durance','Tessin':'Tessin Ticino Tessin Ticino Tesino','Drave':'Drave Drava Drau Drava Drava','Save':'Save Sava Save Sava Sava'}
+AUTRES={'Maas':'Meuse','Mosel':'Moselle','Rhein':'Rhin','Rhine':'Rhin','Rhne':'Rhône','Donau':'Danube','Schelde':'Escaut','Po':'Pô','Thames':'Tamise','Tevere':'Tibre','Tejo':'Tage','Tajo':'Tage','Ebro':'Èbre','Ticino':'Tessin','Drau':'Drave','Sava':'Save'}
+for i,q in enumerate(rivieres):
+    if q:
+        n=AUTRES.get(q[0],q[0])
+        if n in T: rivieres[i]=T[n].split()
 json.dump(dict(terre=terre,eau=eau,rivieres=rivieres,lac=lac,monts=[v for m in monts for v in(round(m[0]*1000),round(m[1]*1000),m[2])]),open('fond.json','w'),ensure_ascii=False,separators=(',',':'))

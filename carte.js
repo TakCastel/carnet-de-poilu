@@ -13,6 +13,11 @@ const terre=D.fond.terre.map(P=>forme(lire(P),true)),lac=D.fond.lac.map(P=>forme
 const cote=[];terre.forEach(t=>{const o=[...t.o,t.o[0]];for(let i=0;i<o.length-1;i+=40)cote.push(forme(o.slice(i,i+41)))});
 const eau=D.fond.eau.map((P,i)=>({...forme(lire(P),false,true),nom:D.fond.rivieres[i]&&D.fond.rivieres[i][rang]}));
 const monts=[];for(let i=0;i<D.fond.monts.length;i+=3)monts.push([X(D.fond.monts[i]/1000),Y(D.fond.monts[i+1]/1000),D.fond.monts[i+2]]);
+/* Noms des rivières : des points fixes le long du cours (milieu, puis quarts, puis huitièmes…), pour qu'ils ne glissent pas */
+eau.forEach(q=>{q.a=[];if(!q.nom)return;const o=q.o,l=[0];for(let i=1;i<o.length;i++)l.push(l[i-1]+Math.hypot(o[i][0]-o[i-1][0],o[i][1]-o[i-1][1]));const L=l[l.length-1];
+  const en=s=>{s=Math.max(0,Math.min(L,s));let i=1;while(i<l.length-1&&l[i]<s)i++;const f=(s-l[i-1])/(l[i]-l[i-1]||1);return[o[i-1][0]+(o[i][0]-o[i-1][0])*f,o[i-1][1]+(o[i][1]-o[i-1][1])*f]};
+  for(let n=1;L/2**n>7;n++){const e=L/2**n,k=Math.max(2.2,300/e);if(k>60)break;const m=32/k;
+    for(let i=1;i<2**n;i+=2){const s=i*e,[x,y]=en(s),a=en(s-m),b=en(s+m);let g=Math.atan2(b[1]-a[1],b[0]-a[0]);if(g>Math.PI/2)g-=Math.PI;if(g<-Math.PI/2)g+=Math.PI;q.a.push([x,y,g,k])}}});
 /* Un petit relief à l'ancienne : une crête et ses hachures à l'ombre */
 const relief=[0,1,2,3].map(t=>{const h=[4,6,8.5,11][t],l=[7,8,8,8.5][t],p=new Path2D();
   p.moveTo(-l,0);p.quadraticCurveTo(-l*.45,-h*.35,-l*.12,-h);p.quadraticCurveTo(l*.35,-h*.55,l,0);
@@ -110,10 +115,10 @@ function toile(cv){
       const mot=pays?m.n.toUpperCase():m.n,e=f*(pays?.42:.2),l=[...mot],w=l.reduce((z,c)=>z+cx.measureText(c).width+e,-e);
       cx.save();cx.translate(x,y);cx.rotate(m.g);let q=-w/2;for(const c of l){cx.lineWidth=4;cx.strokeStyle=PAPIER;cx.strokeText(c,q,0);cx.fillText(c,q,0);q+=cx.measureText(c).width+e}cx.restore()}cx.globalAlpha=1}
     /* Noms des rivières, couchés le long de l'eau */
-    if(k>2.2){const deja=new Set();cx.font='italic '+(o.police-2)+'px "Old Standard"';cx.fillStyle='#3b3f45';cx.textAlign='center';
-      for(const q of eaux){if(!q.nom||deja.has(q.nom))continue;const v=[];q.o.forEach((z,i)=>{const x=sx(z[0]),y=sy(z[1]);if(x>70&&x<larg-70&&y>40&&y<haut-40)v.push(i)});if(v.length<2)continue;
-        deja.add(q.nom);const i=v[v.length>>1],a=q.o[Math.max(0,i-2)],b=q.o[Math.min(q.o.length-1,i+2)];let s=Math.atan2(b[1]-a[1],b[0]-a[0]);if(s>Math.PI/2)s-=Math.PI;if(s<-Math.PI/2)s+=Math.PI;
-        cx.save();cx.translate(sx(q.o[i][0]),sy(q.o[i][1]));cx.rotate(s);cx.lineWidth=3;cx.strokeStyle=PAPIER;cx.strokeText(q.nom,0,-9);cx.fillText(q.nom,0,-9);cx.restore()}cx.textAlign='left'}
+    if(k>2.2){cx.font='italic '+(o.police-2)+'px "Old Standard"';cx.textAlign='center';
+      for(const q of eaux)for(const[a,b,g,m]of q.a){if(k<m)continue;const x=sx(a),y=sy(b);if(x<-60||x>larg+60||y<-60||y>haut+60)continue;
+        cx.globalAlpha=Math.min(1,(k/m-1)*8);cx.fillStyle='#3b3f45';cx.save();cx.translate(x,y);cx.rotate(g);cx.lineWidth=3;cx.strokeStyle=PAPIER;cx.strokeText(q.nom,0,-10);cx.fillText(q.nom,0,-10);cx.restore()}
+      cx.globalAlpha=1;cx.textAlign='left'}
     /* Le chemin parcouru : l'ancien s'efface, le récent est net */
     monde();const n=Math.floor(o.u),p=tete(o.u),r=Math.max(0,n-o.recent);
     const lot=(de,a,al,w)=>{cx.globalAlpha=al;const L=[];for(let i=Math.max(1,de);i<=a;i++)if(voit(E[i].b))L.push(E[i]);
@@ -138,9 +143,9 @@ function toile(cv){
         pris.push([x,y-h,x+w,y+h]);cx.lineWidth=4.5;cx.strokeStyle=PAPIER;cx.strokeText(e.n,x,y);cx.fillStyle=ENCRE;cx.fillText(e.n,x,y);break}
       if(vi)return;cx.beginPath();cx.arc(a,b,2.6,0,7);cx.fillStyle=PAPIER;cx.fill();cx.lineWidth=1.3;cx.strokeStyle=ENCRE;cx.stroke()});
     /* Noms des lieux voisins, plus discrets */
-    pris.push(...voisins);if(k>9*haie){const f=o.police-2,m=f/2+1;cx.font='italic '+f+'px "Old Standard"';for(const[v,x,y,al]of poses){if(vus.has(v.n)||al<.5||!v.c&&k<15*haie)continue;vus.add(v.n);const w=cx.measureText(v.n).width,z=LARG[v.t]*ech/2+5;
-      for(const[a,b]of[[x+z,y],[x-z-w,y],[x-w/2,y+m+5*ech]]){if(a<bord||a+w>larg-bord||b<bord+6||b>haut-bord-6||pris.some(q=>a<q[2]+2&&a+w>q[0]-2&&b-m<q[3]&&b+m>q[1]))continue;
-        pris.push([a,b-m,a+w,b+m]);cx.lineWidth=3.5;cx.strokeStyle=PAPIER;cx.strokeText(v.n,a,b);cx.fillStyle='#4a4e54';cx.fillText(v.n,a,b);break}}}
+    pris.push(...voisins);if(k>9*haie){const f=o.police-2,m=f/2+1;cx.font='italic '+f+'px "Old Standard"';for(const[v,x,y,al]of poses){if(vus.has(v.n)||al<.5)continue;vus.add(v.n);const w=cx.measureText(v.n).width,z=LARG[v.t]*ech/2+5;
+      for(const[a,b]of[[x+z,y],[x-z-w,y],[x-w/2,y+m+5*ech],[x-w/2,y-m-(v.t===3?22:15)*ech]]){if(a<bord||a+w>larg-bord||b<bord+6||b>haut-bord-6||pris.some(q=>a<q[2]+2&&a+w>q[0]-2&&b-m<q[3]&&b+m>q[1]))continue;
+        pris.push([a,b-m,a+w,b+m]);cx.lineWidth=3.5;cx.strokeStyle=PAPIER;cx.strokeText(v.n,a,b);cx.fillStyle=v.c?'#24282d':'#6d7177';cx.fillText(v.n,a,b);break}}}
     if(o.point){cx.fillStyle=ROUGE;cx.beginPath();cx.arc(sx(p.x),sy(p.y),5.5,0,7);cx.fill();cx.lineWidth=2;cx.strokeStyle=PAPIER;cx.stroke()}
     /* Cadre gradué */
     const c=o.grand?9:6;cx.fillStyle=PAPIER;cx.fillRect(0,0,larg,c);cx.fillRect(0,haut-c,larg,c);cx.fillRect(0,0,c,haut);cx.fillRect(larg-c,0,c,haut);cx.fillStyle=ENCRE;
@@ -173,11 +178,17 @@ const amorti=(dt,v)=>calme.matches?1:1-Math.exp(-dt/v);
 /* ---------- Petite carte : elle avance et recule avec la lecture ---------- */
 {
   const T=toile(boite.querySelector('canvas')),nom=boite.querySelector('strong');let u=0,but=0,av=0,af=0;
+  /* Cadres fixes : le voyage est découpé en régions, et la carte ne change de cadre que d'une région à l'autre.
+     Le découpage retenu est celui qui coûte le moins, entre changer souvent et regarder de trop loin. */
+  const cadres=(()=>{const C=[0],P=[0],G=[];
+    for(let j=0;j<=N;j++){let b=[1e9,1e9,-1e9,-1e9],m=1e9;for(let i=j;i>=0;i--){const q=E[i].b||[E[i].x,E[i].y,E[i].x,E[i].y];b=[Math.min(b[0],q[0]),Math.min(b[1],q[1]),Math.max(b[2],q[2]),Math.max(b[3],q[3])];
+      const v=C[i]+5+(j-i+1)*.16*Math.log(Math.max(1,Math.max(b[2]-b[0],b[3]-b[1])/40));if(v<m){m=v;P[j+1]=i;G[j]=b}}C[j+1]=m}
+    const o=[];for(let j=N+1;j>0;j=P[j])for(let i=P[j];i<j;i++)o[i]=G[j-1];return o})();
   const visible=()=>boite.classList.contains('on')&&large.matches;
   const image=h=>{
     const dt=Math.max(0,Math.min(50,h-av));av=h;
     u=Math.abs(but-u)<.004?but:u+(but-u)*amorti(dt,90);
-    const pose=T.viser(T.cadrer(alentours(u,1,2,45),70,34),amorti(dt,320));
+    const pose=T.viser(T.cadrer(cadres[Math.min(N,Math.ceil(u-.02))],64,48),amorti(dt,420));
     T.peindre({u,vieux:.34,recent:10,noms:recents(u,24),police:14,point:true});
     const e=E[Math.round(u)];if(nom.textContent!==e.n)nom.textContent=e.n;
     af=(pose&&u===but)||!visible()?0:requestAnimationFrame(image);

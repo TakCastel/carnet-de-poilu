@@ -29,6 +29,7 @@ def genre(n,x,y):
 tous=[[n,x,y,genre(n,x,y),1] for n,(x,y) in L.items() if n not in RIEN]
 cites=[(t[1],t[2]) for t in tous]
 def ajoute(n,x,y,p):
+    if p<2500: return          # seulement des bourgs et des villes, comme repères
     d=min(km(x,y,a,b) for a,b in cites)
     front=4.3<x<6.4 and 48.6<y<49.95 or 1.9<x<2.8 and 49.4<y<50
     if .9<d<(32 if front else 9): tous.append([n,x,y,2 if p>14000 else 1 if p>2500 else 0,0])
@@ -47,10 +48,12 @@ RANG={3:0,2:1,4:2,5:3,1:4,0:5,8:5,6:3,7:3}
 tous.sort(key=lambda t:(-t[4],RANG[t[3]]));LARG=[26,32,40,50,22,26,26,26,18];poses=[];out=[]
 for n,x,y,g,c in tous:
     a,b=X(x),Y(y);k=3.2 if g==3 else 4 if g==2 else 5
-    if not c: k=max(k,11)
+    if not c:
+        k=max(k,8)
+        if any(math.hypot(a-u,b-v)<9 for u,v,h in poses): continue
     for u,v,h in poses:
         d=max(abs(a-u)*1,abs(b-v)*1.35)
-        if d<8: k=max(k,(LARG[g]+LARG[h])/2*.8/max(d,.05))
+        if d<8: k=max(k,(LARG[g]+LARG[h])/2*1.25/max(d,.05))
     if k>75: continue
     poses.append((a,b,g));out.append([n,round(x*1000),round(y*1000),g,round(k*10),c])
 (R/'source/villages.json').write_text('[\n'+',\n'.join(json.dumps(o,ensure_ascii=False,separators=(',',':')) for o in out)+'\n]\n','utf8')
