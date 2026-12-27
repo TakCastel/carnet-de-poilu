@@ -18,7 +18,7 @@ LETTRES = [(1112,1119),(1565,1572),(1576,1582),(1704,1709),(2034,2044),(2045,205
 LET = {n:i for i,(a,b) in enumerate(LETTRES) for n in range(a,b+1)}
 TITRES = {124:'Marre',480:'Aux avant-postes (jumelles d’Ornes)',1496:'Retour de permission en Italie',1849:'Les derniers jours de la guerre'}
 SAUT = {56,57,58,120,1110,1922,1924,2027,2028} 
-FORCE = {47:D.date(1914,7,31),207:D.date(1914,11,14),359:D.date(1915,4,7),557:D.date(1915,9,29),971:D.date(1916,7,17),
+FORCE = {47:D.date(1914,7,31),207:D.date(1914,11,14),359:D.date(1915,4,7),557:D.date(1915,9,29),972:D.date(1916,7,17),
          1126:D.date(1917,4,1),1129:D.date(1917,6,4),1475:D.date(1918,1,8),1477:None,1796:D.date(1918,6,4),1797:D.date(1918,6,6),1798:D.date(1918,6,9),
          1799:None,1803:D.date(1918,8,16),1809:D.date(1918,10,18),1812:D.date(1918,10,19),1858:None,1887:D.date(1918,11,11),1918:None,2000:None,2002:None,2019:None}
 PERM = [(D.date(*a),D.date(*b)) for a,b in [((1915,11,21),(1915,12,1)),((1916,7,14),(1916,7,25)),((1917,7,8),(1917,7,20)),((1917,9,3),(1917,9,16)),

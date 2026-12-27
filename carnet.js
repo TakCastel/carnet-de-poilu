@@ -9,7 +9,8 @@ const aller=i=>{const e=cible(i);if(e)e.scrollIntoView({block:'start'})};
 /* Couverture : survoler un jour le fait lire, cliquer y mène */
 const lu=document.querySelector('.lu');
 function montrer(i){
-  const e=el(i),t=e&&e.matches('article,.adieu')?[...e.querySelectorAll('p')].map(p=>p.textContent).join(' ').slice(0,260):'';
+  const e=el(i);let t=e&&e.matches('article,.adieu')?[...e.querySelectorAll('p')].map(p=>p.textContent).join(' '):'';
+  if(t.length>260)t=t.slice(0,260).replace(/[\s.,;:!?…]*\s\S*$/,'')+'…';
   lu.replaceChildren(Object.assign(document.createElement('strong'),{textContent:dire(i)}),V[i][0]?t:RIEN);
 }
 document.querySelectorAll('.an').forEach(an=>{
