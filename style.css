@@ -114,6 +114,7 @@ article + .vide{margin-top:0}
 .souvenir{margin:var(--c) 0 calc(var(--c)*2) 112px;max-width:34em;font-style:italic;font-size:29px;line-height:calc(var(--c)*1.3333)}
 .souvenir p + p{margin-top:calc(var(--c)*.6667)}
 .histo{margin:0 0 var(--c) 112px;max-width:34em;font-size:18px;line-height:var(--c);color:#3a4248}
+.adieu + .histo{margin:calc(var(--c)*3) 20px calc(var(--c)*3) var(--regle)}
 .histo h4{margin:0;font:400 24px/var(--c) var(--gothique);color:var(--encre)}
 figure{margin:var(--c) 0 calc(var(--c)*2) 112px;width:min(560px,100% - 112px)}
 figure img{display:block;width:100%;height:auto}
@@ -153,6 +154,7 @@ figcaption{font-style:italic;font-size:18px}
   .jours{padding-top:var(--c)}
   article{display:block}
   .souvenir,.histo,figure,.lettre{margin-left:0}
+  .adieu + .histo{margin-left:20px}
   .souvenir{font-size:24px;line-height:34px}
   figure{width:100%}
   .lettre{padding:var(--c) 20px}
