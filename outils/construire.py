@@ -1,5 +1,5 @@
 """Construit index.html à partir de source/carnet.txt. Usage : python3 outils/construire.py"""
-import re, html, json, datetime as D
+import re, html, json, hashlib, datetime as D
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 L = [''] + (R/'source/carnet.txt').read_text('utf8').split('\n')   # L[n] = ligne n
@@ -197,6 +197,9 @@ def construire(lang):
     lien = lambda l: './' if l==lang else (B or '')+('' if l=='fr' else l+'/')
     choix = ''.join(f'<a href="{lien(l)}" lang="{l}" hreflang="{l}"{" aria-current=page" if l==lang else ""}>{LANGUES[l]["nom"]}</a>' for l in LANGUES)
     val = dict(FRISE=frise(),CORPS='\n'.join(corps),NAV=nav.rstrip(','),B=B,LANG=lang,HREFLANG=alt,CHOIX=choix,URL=adr(lang),NOTE=f'<p class="note">{U["note"]}</p>' if U['note'] else '')
+    # le numéro change avec le fichier : le navigateur ne ressert jamais une vieille version
+    empreinte = lambda f: hashlib.md5((R/f).read_bytes()).hexdigest()[:8]
+    val.update(V_CSS=empreinte('style.css'),V_JS=empreinte('carnet.js'))
     val['OG_LANGUES'] = '\n'.join(f'<meta property="og:locale:alternate" content="{LANGUES[l]["locale"]}">' for l in LANGUES if l!=lang)
     livre = {'@context':'https://schema.org','@type':'Book','name':U['titre_page'],'description':U['desc'],'url':adr(lang),'inLanguage':lang,'isAccessibleForFree':True,
         'image':f'{base}img/partage-{lang}.jpg','author':{'@type':'Person','name':'Alcide Déglisière'},'temporalCoverage':'1914-07-31/1919-02-02',
