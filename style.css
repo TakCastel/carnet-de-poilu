@@ -1,0 +1,120 @@
+@font-face{font-family:"League Gothic";src:url(fonts/league-gothic-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Old Standard";src:url(fonts/old-standard-tt-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Old Standard";font-style:italic;src:url(fonts/old-standard-tt-latin-400-italic.woff2) format("woff2");font-display:swap}
+:root{
+  --papier:#eef1f2; --carreau:#d9e1e6; --encre:#0c0d10; --gris:#5c666e; --bleu:#1d3fa6;
+  --c:30px;                       /* un petit carreau, et l'interligne du texte */
+  --regle:104px;
+  --gothique:"League Gothic","Oswald","Arial Narrow",sans-serif;
+  --romain:"Old Standard","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--c)*2);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--encre);font:21px/var(--c) var(--romain);overflow-wrap:break-word}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
+::selection{background:var(--bleu);color:#fff}
+.saut{position:fixed;left:8px;top:-80px;background:var(--encre);color:#fff;padding:8px 16px;z-index:9}
+.saut:focus{top:8px}
+
+/* Couverture : toute la guerre d'un coup d'œil */
+.une{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:clamp(18px,2.4vw,40px)}
+h1{font:400 clamp(58px,min(10.1vw,17vh),190px)/.86 var(--gothique);margin:0 0 clamp(22px,3vw,48px);letter-spacing:-.005em}
+h1 span{display:block}
+.frise{flex:1;display:flex;flex-direction:column;gap:6px;min-height:300px}
+.an{flex:1;position:relative;display:flex;align-items:flex-end;min-height:0;cursor:pointer}
+.an span{font:400 clamp(20px,2.3vw,38px)/.8 var(--gothique);width:clamp(38px,5vw,84px);flex:none}
+.an svg{position:absolute;left:clamp(38px,5vw,84px);width:calc(100% - clamp(38px,5vw,84px));height:100%;display:block;fill:var(--encre);border-bottom:1px solid var(--encre)}
+.an .p{fill:var(--bleu)}
+.an .vu{fill:none;stroke:#d8232a;stroke-width:4;vector-effect:non-scaling-stroke}
+.pied{display:grid;grid-template-columns:minmax(0,30ch) minmax(0,1fr) auto;gap:clamp(20px,4vw,72px);align-items:end;padding-top:24px;min-height:114px}
+.pied p{font-size:18px;line-height:24px}
+.legende b{font-weight:400;color:var(--bleu)}
+.lu{align-self:start;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lu strong{font:400 24px/24px var(--gothique);margin-right:.5em}
+.lire{font:400 30px/1 var(--gothique);background:var(--encre);color:var(--papier);text-decoration:none;padding:14px 22px 13px}
+.lire:hover{background:var(--bleu)}
+
+/* Règle : la même frise, debout, pour naviguer */
+.regle{position:fixed;left:0;top:0;bottom:0;width:72px;z-index:3;background:var(--papier);visibility:hidden}
+.regle.on{visibility:visible}
+.regle canvas{width:100%;height:100%;display:block;cursor:pointer;touch-action:none}
+.regle output{position:absolute;left:76px;background:var(--encre);color:#fff;font:400 22px/1 var(--gothique);padding:7px 10px 6px;white-space:nowrap;transform:translateY(-50%);pointer-events:none}
+.regle output:empty{display:none}
+.regle label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.regle label:focus-within{clip-path:none;width:auto;height:auto;left:80px;top:12px;background:var(--papier);padding:8px;white-space:nowrap}
+select{font:18px var(--romain)}
+
+/* Le carnet, sur ses petits carreaux */
+main{background:linear-gradient(var(--carreau) 1px,transparent 1px) 0 0/100% var(--c),linear-gradient(90deg,var(--carreau) 1px,transparent 1px) 0 0/var(--c) 100%,var(--papier);border-top:1px solid var(--encre)}
+.mois{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);padding:0 var(--c) 0 var(--regle)}
+.mois>h2{position:sticky;top:0;align-self:start;margin:0;padding-top:calc(var(--c)*2);font:400 84px/calc(var(--c)*2.5) var(--gothique)}
+.mois>h2 small{display:block;font-size:42px;line-height:var(--c)}
+.jours{padding:calc(var(--c)*2) 0 var(--c)}
+article{display:grid;grid-template-columns:112px minmax(0,60ch);margin-bottom:var(--c)}
+article>div{grid-column:2}
+h3{margin:0;font:400 30px/var(--c) var(--gothique)}
+h3 span{font-size:20px}
+article:not(:has(h3)){margin-top:calc(var(--c)*-1)}
+article:target h3,.vide:target{color:#c01820}
+.vide{display:block;font:400 17px/15px var(--gothique);color:var(--gris)}
+article + .vide{margin-top:0}
+.vide + article,.vide + aside,.vide + .titre{margin-top:var(--c)}
+.titre{font-size:clamp(48px,6vw,90px);line-height:calc(var(--c)*3);margin:calc(var(--c)*2) 0 var(--c);max-width:14em}
+.titre small{display:block;font:italic 21px/var(--c) var(--romain)}
+.sous{font-style:italic;margin:calc(var(--c)*-1) 0 var(--c)}
+/* Ce qu'il a ajouté plus tard, de mémoire */
+.souvenir{margin:var(--c) 0 calc(var(--c)*2) 112px;max-width:34em;font-style:italic;font-size:29px;line-height:calc(var(--c)*1.3333)}
+.souvenir p + p{margin-top:calc(var(--c)*.6667)}
+.histo{margin:0 0 var(--c) 112px;max-width:60ch;font-size:17px;line-height:calc(var(--c)*.8);color:#3a4248}
+figure{margin:var(--c) 0 calc(var(--c)*2) 112px;width:min(560px,100% - 112px)}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-style:italic;font-size:18px}
+.lettre{margin:calc(var(--c)*2) 0 calc(var(--c)*2) 112px;max-width:32em;padding:calc(var(--c)*2);background:#fff}
+
+/* Permission : le papier disparaît */
+.perm{background:var(--bleu);color:#fff}
+.perm .vide{color:#c5d0f3}
+.perm article:target h3,.perm .vide:target{color:#ffd24d}
+.perm ::selection{background:#fff;color:var(--bleu)}
+.perm :focus-visible{outline-color:#fff}
+
+/* La lettre du 11 décembre 1916 */
+.adieu{background:#fff;min-height:135vh;display:grid;place-items:center;padding:20vh var(--c) 20vh var(--regle)}
+.adieu div{max-width:31em;font-size:26px;line-height:39px}
+.adieu p:nth-child(4),.adieu p:last-child{margin-top:39px}
+.adieu p:nth-child(5){margin-top:20px}
+.fin{background:var(--papier);padding:18vh var(--c) 18vh var(--regle)}
+.fin h2{font:400 clamp(110px,25vw,460px)/.86 var(--gothique);margin:0 0 var(--c)}
+.fin p{font-size:29px;line-height:40px;max-width:30em}
+.lettres{background:var(--papier);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:calc(var(--c)*2);padding:0 calc(var(--c)*2) calc(var(--c)*5) var(--regle)}
+.lettres .lettre{margin:0;padding:0;background:none}
+.lettre p + p{margin-top:calc(var(--c)*.3333)}
+
+@media(max-width:900px){
+  :root{--c:28px;--regle:20px}
+  body{font-size:19px}
+  .regle{right:0;bottom:auto;width:auto;height:44px;border-bottom:1px solid var(--encre)}
+  .regle output{top:50px;left:0;transform:translateX(-50%)}
+  .mois{display:block;padding:0 20px}
+  .mois>h2{top:44px;z-index:2;padding:8px 20px 4px;margin:0 -20px;background:var(--papier);font-size:44px;line-height:44px}
+  .mois>h2 small{display:inline;font-size:26px}
+  .perm>h2{background:var(--bleu)}
+  html{scroll-padding-top:116px}
+  .jours{padding-top:var(--c)}
+  article{display:block}
+  .souvenir,.histo,figure,.lettre{margin-left:0}
+  .souvenir{font-size:24px;line-height:34px}
+  figure{width:100%}
+  .lettre{padding:var(--c) 20px}
+  .adieu{padding-inline:20px}
+  .adieu div{font-size:22px;line-height:33px}
+  .fin p{font-size:23px;line-height:32px}
+  .titre{line-height:1}
+  .pied{grid-template-columns:1fr;gap:16px}
+  .lu{min-height:72px}
+  .lire{text-align:center}
+  h1{font-size:clamp(50px,17.6vw,120px)}
+}
+@media print{.regle,.pied .lire,.lu{display:none}main{background:none}.perm{background:none;color:var(--bleu)}.mois{padding:0}.adieu{min-height:0}}

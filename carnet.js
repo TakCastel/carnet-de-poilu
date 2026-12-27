@@ -1,0 +1,59 @@
+const J=864e5,DEB=Date.UTC(1914,6,31),V=NAV.split(',').map(s=>[parseInt(s),s.endsWith('p')]);
+const iso=i=>new Date(DEB+i*J).toISOString().slice(0,10);
+const dire=i=>new Date(DEB+i*J).toLocaleDateString('fr-FR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(/ 1 /,' 1er ');
+const el=i=>document.getElementById('j'+iso(i));
+const cible=i=>{for(let k=i;k>=0;k--){const e=el(k);if(e)return e}};
+const aller=i=>{const e=cible(i);if(e)e.scrollIntoView({block:'start'})};
+
+/* Couverture : survoler un jour le fait lire, cliquer y mène */
+const lu=document.querySelector('.lu');
+function montrer(i){
+  const e=el(i),t=e&&e.matches('article,.adieu')?[...e.querySelectorAll('p')].map(p=>p.textContent).join(' ').slice(0,260):'';
+  lu.replaceChildren(Object.assign(document.createElement('strong'),{textContent:dire(i)}),V[i][0]?t:'Rien.');
+}
+document.querySelectorAll('.an').forEach(an=>{
+  const svg=an.querySelector('svg'),y=+an.dataset.an,ns='http://www.w3.org/2000/svg';
+  const jour=ev=>{const r=svg.getBoundingClientRect(),n=Math.floor((ev.clientX-r.left)/r.width*366);
+    const i=Math.round((Date.UTC(y,0,1)-DEB)/J)+n;return ev.clientX>=r.left&&i>=0&&i<V.length?[i,n]:null};
+  const trait=document.createElementNS(ns,'path');trait.setAttribute('class','vu');
+  an.addEventListener('pointermove',ev=>{const j=jour(ev);if(!j)return;
+    document.querySelectorAll('.vu').forEach(v=>v!==trait&&v.remove());
+    trait.setAttribute('d',`M${j[1]*4+1.5} 0V100`);svg.append(trait);montrer(j[0])});
+  an.addEventListener('click',ev=>{const j=jour(ev);if(j&&ev.pointerType!=='touch')aller(j[0])});
+});
+montrer(Math.round((Date.UTC(1914,8,8)-DEB)/J));
+
+/* Règle */
+const regle=document.querySelector('.regle'),cv=regle.querySelector('canvas'),out=regle.querySelector('output'),cx=cv.getContext('2d');
+const large=matchMedia('(min-width:901px)');
+let ici=0,rep=[];
+function reperes(){rep=[...document.querySelectorAll('[id^=j19]')].map(e=>[e.getBoundingClientRect().top+scrollY,Math.round((Date.parse(e.id.slice(1))-DEB)/J)])}
+function dessiner(){
+  const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;cx.scale(d,d);
+  const v=large.matches,L=v?h:w,E=v?w-14:h-8,pas=L/V.length;
+  V.forEach(([n,p],i)=>{if(!n)return;cx.fillStyle=p?'#1d3fa6':'#0c0d10';const q=Math.max(1.5,n/100*E);
+    v?cx.fillRect(0,i*pas,q,Math.max(pas,.6)):cx.fillRect(i*pas,h-q,Math.max(pas,.4),q)});
+  cx.fillStyle='#d8232a';v?cx.fillRect(0,ici*pas-1,w,3):cx.fillRect(ici*pas-1,0,3,h);
+}
+function suivre(){
+  regle.classList.toggle('on',scrollY>innerHeight*.6);
+  const y=scrollY+innerHeight*.3;let a=0,b=rep.length-1;
+  while(a<b){const m=(a+b+1)>>1;rep[m][0]<=y?a=m:b=m-1}
+  const i=rep[a]?rep[a][1]:0;if(i!==ici){ici=i;dessiner()}
+}
+const pos=ev=>{const r=cv.getBoundingClientRect(),f=large.matches?(ev.clientY-r.top)/r.height:(ev.clientX-r.left)/r.width;return Math.max(0,Math.min(V.length-1,Math.floor(f*V.length)))};
+let tient=false;
+cv.addEventListener('pointerdown',ev=>{tient=true;cv.setPointerCapture(ev.pointerId);aller(pos(ev))});
+cv.addEventListener('pointermove',ev=>{const i=pos(ev);out.textContent=dire(i);
+  if(large.matches){out.style.left='';out.style.top=Math.max(20,Math.min(innerHeight-20,ev.clientY))+'px'}
+  else{out.style.top='';out.style.left=Math.max(90,Math.min(innerWidth-90,ev.clientX))+'px'}
+  if(tient)aller(i)});
+addEventListener('pointerup',()=>{tient=false;if(!large.matches)out.textContent=''});
+cv.addEventListener('pointerleave',()=>{if(!tient)out.textContent=''});
+const sel=regle.querySelector('select');
+document.querySelectorAll('.mois>h2[id]').forEach(h=>sel.add(new Option(h.textContent,h.id)));
+sel.addEventListener('change',()=>{document.getElementById(sel.value).parentElement.scrollIntoView()});
+let f;addEventListener('scroll',()=>{cancelAnimationFrame(f);f=requestAnimationFrame(suivre)},{passive:true});
+const tout=()=>{reperes();dessiner();suivre()};
+addEventListener('resize',tout);addEventListener('load',tout);document.fonts.ready.then(tout);
+new ResizeObserver(reperes).observe(document.querySelector('main'));
