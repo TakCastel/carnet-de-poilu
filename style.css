@@ -28,7 +28,7 @@ h1 span{display:block}
 .an svg{position:absolute;left:clamp(38px,5vw,84px);width:calc(100% - clamp(38px,5vw,84px));height:100%;display:block;fill:var(--encre);border-bottom:1px solid var(--encre)}
 .an .p{fill:var(--bleu)}
 .an .vu{fill:none;stroke:#d8232a;stroke-width:4;vector-effect:non-scaling-stroke}
-.pied{display:grid;grid-template-columns:minmax(0,30ch) minmax(0,1fr) auto;gap:clamp(20px,4vw,72px);align-items:end;padding-top:24px;min-height:114px}
+.pied{display:grid;grid-template-columns:minmax(0,46ch) minmax(0,1fr) auto;gap:clamp(20px,4vw,72px);align-items:start;padding-top:24px;min-height:114px}
 .pied p{font-size:18px;line-height:24px}
 .legende b{font-weight:400;color:var(--bleu)}
 .lu{align-self:start;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -128,6 +128,7 @@ figcaption{font-style:italic;font-size:18px}
   .titre{line-height:1}
   .pied{grid-template-columns:1fr;gap:16px}
   .lu{min-height:72px}
+  .frise{min-height:250px}
   .lire{text-align:center}
   h1{font-size:clamp(50px,17.6vw,120px)}
 }
