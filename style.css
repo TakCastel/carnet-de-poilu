@@ -57,6 +57,8 @@ select{font:18px var(--romain)}
 /* Carte, sur grand écran seulement */
 .carte{display:none}
 @media(min-width:1180px){
+  main .adieu,main .fin,main .lettres{padding-right:calc(clamp(250px,21vw,380px) + 64px)}
+  main .fin h2{font-size:clamp(110px,22vw,460px)}
   .carte{--l:clamp(250px,21vw,380px);display:block;position:fixed;right:24px;top:24px;width:var(--l);z-index:3;background:#fcfcfa;color:var(--encre);outline:1px solid var(--encre);visibility:hidden}
   .carte.on{visibility:visible}
   .carte canvas{display:block;width:100%;height:min(calc(var(--l)*1.15),calc(100vh - 250px))}

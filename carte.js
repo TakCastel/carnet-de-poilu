@@ -199,8 +199,8 @@ const amorti=(dt,v)=>calme.matches?1:1-Math.exp(-dt/v);
     if(Math.abs(but-u)>30){u=but;T.cam=null}
     if(!af&&visible()){av=performance.now();af=requestAnimationFrame(image)}
   };
-  /* Rien à côté de la lettre de 1916 ni après la fin */
-  const tranquilles=[...document.querySelectorAll('.adieu,.fin,.lettres,.parcours,.note')];
+  /* Elle s'efface seulement devant la grande carte */
+  const tranquilles=[...document.querySelectorAll('.parcours,.note')];
   const placer=()=>{
     const b=boite.offsetTop+boite.offsetHeight+30,on=large.matches&&document.getElementById('carnet').getBoundingClientRect().top<boite.offsetTop&&!tranquilles.some(e=>{const r=e.getBoundingClientRect();return r.top<b&&r.bottom>0});
     if(on!==boite.classList.contains('on')){boite.classList.toggle('on',on);if(on)T.taille()}
