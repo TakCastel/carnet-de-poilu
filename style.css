@@ -75,6 +75,10 @@ select{font:18px var(--romain)}
 .parcours>p{margin-bottom:var(--c)}
 .grande{background:#fcfcfa;outline:1px solid var(--encre)}
 .grande canvas{display:block;width:100%;height:min(70vh,860px)}
+/* Sous la grande toile, les fonds dessinés d'avance : le navigateur les glisse, les agrandit et les fond l'un dans l'autre */
+.scene{position:relative;overflow:hidden;contain:layout paint}
+.scene>canvas{position:relative;z-index:3}
+.scene>.fond{position:absolute;z-index:0;left:0;top:0;width:auto;height:auto;transform-origin:0 0;will-change:transform,opacity;pointer-events:none}
 .grande .viseur{width:calc(100% - 40px);height:124px;margin:14px 20px 0;cursor:ew-resize;touch-action:pan-y}
 .barre{display:flex;align-items:center;gap:24px;padding:16px 20px;min-height:84px}
 .barre button{flex:none;min-width:5.4em;font:400 26px/1 var(--gothique);background:var(--encre);color:#fff;border:0;border-radius:0;padding:14px 20px 12px;cursor:pointer}
