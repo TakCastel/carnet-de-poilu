@@ -203,6 +203,7 @@ def construire(lang):
             corps.append('<blockquote class="lettre">'+para(b['p'])+'</blockquote>')
             images(f"lettre{b['i']}")
     corps.append('</section>')
+    assert not (r:={i['apres'] for i in IMAGES}-posees), f'images sans place : {r}'
     page = (R/'outils/gabarit.html').read_text('utf8')
     base = 'https://takcastel.github.io/carnet-de-poilu/'
     adr = lambda l: base+('' if l=='fr' else l+'/')

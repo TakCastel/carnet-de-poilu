@@ -39,32 +39,6 @@
   }
  },
  {
-  "apres": "1915-11-10",
-  "fichier": "photo-abri-tranchee",
-  "w": 1090,
-  "h": 814,
-  "legende": {
-   "fr": "Des soldats français devant un abri de tranchée (Imperial War Museum). Photo d’archives, sans lien direct avec Alcide.",
-   "en": "French soldiers outside a trench dugout (Imperial War Museum). Archive photograph, not directly connected to Alcide.",
-   "de": "Französische Soldaten vor einem Unterstand im Schützengraben (Imperial War Museum). Archivfoto ohne direkten Bezug zu Alcide.",
-   "it": "Soldati francesi davanti a un ricovero di trincea (Imperial War Museum). Foto d’archivio, senza legame diretto con Alcide.",
-   "es": "Soldados franceses ante un refugio de trinchera (Imperial War Museum). Foto de archivo, sin relación directa con Alcide."
-  }
- },
- {
-  "apres": "1918-04-05",
-  "fichier": "photo-convoi-chariots",
-  "w": 1120,
-  "h": 691,
-  "legende": {
-   "fr": "Un convoi de chariots sur une route boueuse. Photo d’archives, sans lien direct avec Alcide.",
-   "en": "A convoy of wagons on a muddy road. Archive photograph, not directly connected to Alcide.",
-   "de": "Eine Wagenkolonne auf einer schlammigen Straße. Archivfoto ohne direkten Bezug zu Alcide.",
-   "it": "Un convoglio di carri su una strada fangosa. Foto d’archivio, senza legame diretto con Alcide.",
-   "es": "Un convoy de carros en un camino embarrado. Foto de archivo, sin relación directa con Alcide."
-  }
- },
- {
   "apres": "1916-07-31",
   "fichier": "presse-landrecourt",
   "w": 1120,
@@ -75,19 +49,6 @@
    "de": "Der Vorfall in der Presse. Die Krämerin verlangte 1,40 Franc für den Liter Weißwein, er wollte nur 1,20 zahlen.",
    "it": "La vicenda raccontata dalla stampa. La droghiera voleva 1,40 franchi per un litro di vino bianco, lui ne dava solo 1,20.",
    "es": "El suceso contado en la prensa. La tendera pedía 1,40 francos por el litro de vino blanco; él solo quería pagar 1,20."
-  }
- },
- {
-  "apres": "1916-10-29",
-  "fichier": "timbre-341e",
-  "w": 430,
-  "h": 590,
-  "legende": {
-   "fr": "Une vignette du 341e régiment, datée 1914-1915. Alcide y arrive fin octobre 1916.",
-   "en": "A commemorative stamp of the 341st Regiment, dated 1914–1915. Alcide joined it in late October 1916.",
-   "de": "Eine Gedenkmarke des 341. Regiments, datiert 1914–1915. Alcide kam Ende Oktober 1916 dorthin.",
-   "it": "Un chiudilettera del 341º reggimento, datato 1914-1915. Alcide vi arriva a fine ottobre 1916.",
-   "es": "Una viñeta del 341.º regimiento, fechada en 1914-1915. Alcide llegó a él a finales de octubre de 1916."
   }
  },
  {
@@ -135,11 +96,11 @@
   "w": 1120,
   "h": 718,
   "legende": {
-   "fr": "Des soldats enroulent du fil de fer barbelé. Photo d’archives, sans lien direct avec Alcide.",
-   "en": "Soldiers winding barbed wire. Archive photograph, not directly connected to Alcide.",
-   "de": "Soldaten wickeln Stacheldraht auf. Archivfoto ohne direkten Bezug zu Alcide.",
-   "it": "Soldati avvolgono filo spinato. Foto d’archivio, senza legame diretto con Alcide.",
-   "es": "Soldados enrollando alambre de espino. Foto de archivo, sin relación directa con Alcide."
+   "fr": "Le même travail, deux ans plus tôt : des hommes du 341e enroulent du fil de fer barbelé. Photo : La Contemporaine.",
+   "en": "The same work two years earlier: men of the 341st winding barbed wire. Photo: La Contemporaine.",
+   "de": "Dieselbe Arbeit zwei Jahre zuvor: Männer des 341. wickeln Stacheldraht auf. Foto: La Contemporaine.",
+   "it": "Lo stesso lavoro, due anni prima: uomini del 341º avvolgono filo spinato. Foto: La Contemporaine.",
+   "es": "El mismo trabajo, dos años antes: hombres del 341.º enrollan alambre de espino. Foto: La Contemporaine."
   }
  },
  {
@@ -148,24 +109,63 @@
   "w": 1120,
   "h": 698,
   "legende": {
-   "fr": "Des soldats posent un réseau de barbelés. Photo d’archives, sans lien direct avec Alcide.",
-   "en": "Soldiers laying a barbed-wire entanglement. Archive photograph, not directly connected to Alcide.",
-   "de": "Soldaten legen ein Drahtverhau an. Archivfoto ohne direkten Bezug zu Alcide.",
-   "it": "Soldati posano un reticolato. Foto d’archivio, senza legame diretto con Alcide.",
-   "es": "Soldados tendiendo una alambrada. Foto de archivo, sin relación directa con Alcide."
+   "fr": "Des hommes du 341e posent un réseau de barbelés, vers 1916. Photo : La Contemporaine.",
+   "en": "Men of the 341st laying a barbed-wire entanglement, about 1916. Photo: La Contemporaine.",
+   "de": "Männer des 341. legen ein Drahtverhau an, um 1916. Foto: La Contemporaine.",
+   "it": "Uomini del 341º posano un reticolato, verso il 1916. Foto: La Contemporaine.",
+   "es": "Hombres del 341.º tienden una alambrada, hacia 1916. Foto: La Contemporaine."
   }
  },
  {
-  "apres": "1918-04-05",
+  "apres": "1916-10-29",
+  "fichier": "timbre-341e",
+  "w": 430,
+  "h": 590,
+  "legende": {
+   "fr": "Une vignette du 341e régiment, datée 1914-1915. Alcide y arrive fin octobre 1916.",
+   "en": "A commemorative stamp of the 341st Regiment, dated 1914–1915. Alcide joined it in late October 1916.",
+   "de": "Eine Gedenkmarke des 341. Regiments, datiert 1914–1915. Alcide kam Ende Oktober 1916 dorthin.",
+   "it": "Un chiudilettera del 341º reggimento, datato 1914-1915. Alcide vi arriva a fine ottobre 1916.",
+   "es": "Una viñeta del 341.º regimiento, fechada en 1914-1915. Alcide llegó a él a finales de octubre de 1916."
+  }
+ },
+ {
+  "apres": "1916-10-29",
+  "fichier": "photo-abri-tranchee",
+  "w": 1090,
+  "h": 814,
+  "legende": {
+   "fr": "Des hommes du 341e autour d’un mortier de tranchée, près de Rémenauville, en mars 1916, avant l’arrivée d’Alcide. Photo : IWM (Q 79016).",
+   "en": "Men of the 341st with a trench mortar near Rémenauville in March 1916, before Alcide joined. Image: IWM (Q 79016).",
+   "de": "Männer des 341. an einem Grabenmörser bei Rémenauville im März 1916, vor Alcides Ankunft. Foto: IWM (Q 79016).",
+   "it": "Uomini del 341º attorno a un mortaio da trincea, vicino a Rémenauville, nel marzo 1916, prima dell’arrivo di Alcide. Foto: IWM (Q 79016).",
+   "es": "Hombres del 341.º junto a un mortero de trinchera, cerca de Rémenauville, en marzo de 1916, antes de la llegada de Alcide. Foto: IWM (Q 79016)."
+  }
+ },
+ {
+  "apres": "1918-04-09",
+  "fichier": "photo-convoi-chariots",
+  "w": 1120,
+  "h": 691,
+  "legende": {
+   "fr": "Des convois près de Louvrechy, le 10 avril 1918. Ce jour-là, Alcide est au village. Photo : La Contemporaine.",
+   "en": "Convoys near Louvrechy on 10 April 1918. Alcide was in the village that day. Photo: La Contemporaine.",
+   "de": "Kolonnen bei Louvrechy am 10. April 1918. An diesem Tag war Alcide im Dorf. Foto: La Contemporaine.",
+   "it": "Convogli vicino a Louvrechy, il 10 aprile 1918. Quel giorno Alcide è nel villaggio. Foto: La Contemporaine.",
+   "es": "Convoyes cerca de Louvrechy, el 10 de abril de 1918. Ese día, Alcide está en el pueblo. Foto: La Contemporaine."
+  }
+ },
+ {
+  "apres": "1918-04-09",
   "fichier": "photo-chargement-branches",
   "w": 1120,
   "h": 795,
   "legende": {
-   "fr": "Des soldats chargent des chariots près d’un tas de branchages. Photo d’archives, sans lien direct avec Alcide.",
-   "en": "Soldiers loading wagons beside a pile of cut branches. Archive photograph, not directly connected to Alcide.",
-   "de": "Soldaten beladen Wagen neben einem Haufen Astwerk. Archivfoto ohne direkten Bezug zu Alcide.",
-   "it": "Soldati caricano dei carri accanto a un mucchio di rami. Foto d’archivio, senza legame diretto con Alcide.",
-   "es": "Soldados cargando carros junto a un montón de ramas. Foto de archivo, sin relación directa con Alcide."
+   "fr": "Un dépôt de matériel près de Louvrechy, le même jour, avec des piquets pour les barbelés. Photo : La Contemporaine.",
+   "en": "A supply dump near Louvrechy the same day, with stakes for barbed wire. Photo: La Contemporaine.",
+   "de": "Ein Materiallager bei Louvrechy am selben Tag, mit Pfählen für Stacheldraht. Foto: La Contemporaine.",
+   "it": "Un deposito di materiale vicino a Louvrechy, lo stesso giorno, con i paletti per il filo spinato. Foto: La Contemporaine.",
+   "es": "Un depósito de material cerca de Louvrechy, el mismo día, con estacas para las alambradas. Foto: La Contemporaine."
   }
  }
 ]
