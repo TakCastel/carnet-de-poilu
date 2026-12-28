@@ -127,6 +127,8 @@ def frise():
         out.append(f'<div class="an" data-an="{y}"><span>{y}</span><svg viewBox="0 0 1464 100" preserveAspectRatio="none" aria-hidden="true"><path d="{k}"/><path class="p" d="{b}"/></svg></div>')
     return '\n'.join(out)
 
+# Images de Philippe : placées après un jour (sa date) ou une lettre (lettre + numéro)
+IMAGES = json.loads((R/'outils/images.json').read_text('utf8'))
 LANGUES = json.loads((R/'outils/langues.json').read_text('utf8'))
 nav = ''.join(f'{min(100,round((max(vol[d],14)/800)**.55*100)) if d in vol else 0}{"p" if perm(d) and d in vol else ""},' for d in (A+J*i for i in range(total)))
 
@@ -162,6 +164,15 @@ def construire(lang):
             if a not in couverts:
                 ouvrir(a); corps.append(f'<i class="vide" id="j{a}">{a.day}</i>')
             a += J
+    posees = set()
+    def images(cle):
+        if cle in posees: return
+        posees.add(cle)
+        for i in IMAGES:
+            if i['apres']!=cle: continue
+            t = net(i['legende'][lang]) if lang=='fr' else html.escape(i['legende'][lang],quote=False)
+            petit = f' style="width:{i["w"]}px"' if i['w']<560 else ''
+            corps.append(f'<figure{petit}><img src="{B}img/{i["fichier"]}.jpg" width="{i["w"]}" height="{i["h"]}" loading="lazy" alt="{html.escape(html.unescape(t))}"><figcaption>{t}</figcaption></figure>')
     prev = A-J; vus = set(); fini = False
     for no,b in enumerate(blocs):
         if b['k']=='jour':
@@ -174,6 +185,7 @@ def construire(lang):
             lab = f'<h3>{lien_o}<time datetime="{d}"><span>{U['jours'][d.weekday()]}</span> {jour(d.day)}</time>{lien_f}</h3>' if d else ''
             corps.append(f'<article{ident}>{lab}<div>{para(b["p"])}</div></article>')
             if d==D.date(1915,8,28): corps.append('<figure><img src="'+B+'img/carnet-aout-1915.jpg" width="1000" height="1542" loading="lazy" alt="'+U["alt"]+'"><figcaption>'+U['legende_photo']+'</figcaption></figure>')
+            images(str(d))
         elif b['k']=='titre':
             d = next((x['d'] for x in blocs[no+1:] if x['k']=='jour' and x['d']),None)
             if d and d>prev: vides(prev+J,d); ouvrir(d); prev = d-J
@@ -189,6 +201,7 @@ def construire(lang):
             if b['i']>=4 and not fini:
                 fini = True; corps.append('</div></section><section class="fin"><h2>'+U['fin']+'</h2><p>'+U['fin2']+'</p></section><section class="lettres">'); seg = None
             corps.append('<blockquote class="lettre">'+para(b['p'])+'</blockquote>')
+            images(f"lettre{b['i']}")
     corps.append('</section>')
     page = (R/'outils/gabarit.html').read_text('utf8')
     base = 'https://takcastel.github.io/carnet-de-poilu/'
