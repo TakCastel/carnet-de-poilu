@@ -21,9 +21,7 @@ a{color:inherit}
 /* Couverture : toute la guerre d'un coup d'œil */
 .une{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:clamp(18px,2.4vw,40px)}
 h1{font:400 var(--t)/.86 var(--gothique);margin:0;letter-spacing:-.005em}
-:lang(it)>body .tete{--k:.93}
-:lang(es)>body .tete{--k:.96}
-.tete{--t:calc(clamp(58px,min(9.9vw,15.5vh),190px)*var(--k,1));position:relative;margin:0 0 clamp(22px,3vw,48px)}
+.tete{--t:clamp(56px,min(calc((92vw - 40px)/(var(--w) + 1.24)),18vh),220px);position:relative;margin:0 0 clamp(22px,3vw,48px)}
 .tete img{position:absolute;right:0;bottom:0;height:calc(var(--t)*1.72 + 52px);width:auto;display:block}
 h1 span{display:block}
 .frise{flex:1;display:flex;flex-direction:column;gap:6px;min-height:300px}
@@ -183,9 +181,8 @@ figcaption{font-style:italic;font-size:18px}
   .lu{min-height:72px}
   .frise{min-height:250px}
   .lire{text-align:center}
-  .tete{--t:clamp(50px,17.6vw,120px)}
-  :lang(de)>body .tete{--t:clamp(46px,15.8vw,120px)}
-  .tete img{height:auto;width:19vw}
-  h1 span+span{padding-right:calc(19vw + 4px)}
+  .tete{--t:min(calc((100vw - 54px)/(min(var(--w),5.4) + 1.24)),110px)}
+  .tete img{height:calc(var(--t)*1.72)}
+  h1{padding-right:calc(var(--t)*1.24 + 8px)}
 }
 @media print{.carte,.regle,.haut,.pied .lire,.lu{display:none}main{background:none}.perm{background:none;color:var(--bleu)}.mois{padding:0}.adieu{min-height:0}}
